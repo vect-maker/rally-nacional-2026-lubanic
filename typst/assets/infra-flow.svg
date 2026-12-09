@@ -47,7 +47,7 @@
   <text x="448" y="65" font-family="Liberation Sans, Noto Sans, sans-serif" font-size="11" font-weight="bold" fill="#3E2712" text-anchor="middle">Concentrador en Beneficio</text>
   <text x="448" y="83" font-family="Liberation Sans, Noto Sans, sans-serif" font-size="10" fill="#212529" text-anchor="middle">• Memoria Flash no volátil</text>
   <text x="448" y="99" font-family="Liberation Sans, Noto Sans, sans-serif" font-size="10" fill="#212529" text-anchor="middle">• Aislamiento óptico PC817</text>
-  <text x="448" y="115" font-family="Liberation Sans, Noto Sans, sans-serif" font-size="10" font-weight="bold" fill="#1E5631" text-anchor="middle">• 2.4 GHz Libre de TELCOR</text>
+  <text x="448" y="115" font-family="Liberation Sans, Noto Sans, sans-serif" font-size="10" font-weight="bold" fill="#1E5631" text-anchor="middle">• Red local 2.4 GHz (BLE / Wi-Fi)</text>
 
   <!-- Branch Down: Colector -> Visor Local Productor -->
   <line x1="448" y1="124" x2="448" y2="152" stroke="#3E2712" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-coffee)"/>

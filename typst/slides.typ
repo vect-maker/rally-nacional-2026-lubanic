@@ -21,9 +21,6 @@
 #set text(font: "Liberation Sans", size: 16pt)
 #show raw: set text(font: ("DejaVu Sans Mono", "Liberation Mono"))
 
-// Datos de demostración para el código QR del micro-lote
-#let lote-qr-data = "SITRACAFE - Pasaporte Digital\nLote: #DIP-2026-042\nFinca: El Paraiso (Dipilto, Nueva Segovia)\nVariedad: Geisha | Proceso: Honey\nPuntaje SCA: 88.5 / 100 (Catacion Externa)\npH Fermentacion: 4.3 | Temp Secado Max: 36.8 C\nHumedad Grano: 11.2% | EUDR: Libre Deforestacion\nEquipo: Lubanic (Rally Nicaragua Innova 2026)"
-
 // ═══════════════════════════════════════════
 // SLIDE 1: PORTADA
 // ═══════════════════════════════════════════
@@ -165,14 +162,14 @@
 // ═══════════════════════════════════════════
 // SLIDE 8: PROPUESTA DE CONECTIVIDAD LOCAL
 // ═══════════════════════════════════════════
-== Conectividad Rural en Banda Libre 2.4 GHz (BLE + Wi-Fi)
+== Conectividad Rural Local (BLE + Wi-Fi 2.4 GHz)
 
 #cols(columns: (1fr, 1fr, 1fr), gutter: 14pt,
-  pane-card([Banda Libre 2.4 GHz], [
-    Operación en espectro ISM de uso libre, sin torres repetidoras ni infraestructura compleja en montaña.
+  pane-card([Red Local Sin Torres], [
+    Comunicación directa en 2.4 GHz dentro de la finca, sin torres repetidoras ni infraestructura compleja en montaña.
   ], accent: palette.primary),
-  pane-card([Silicio Nativo ESP32], [
-    BLE y Wi-Fi integrados de fábrica en el microcontrolador, reduciendo costo y puntos de falla en campo.
+  pane-card([Microchip ESP32 Integrado], [
+    BLE y Wi-Fi integrados de fábrica en el microchip, reduciendo costo y puntos de falla en campo.
   ], accent: palette.dark),
   pane-card([Acceso Directo en Patio], [
     Cualquier smartphone consulta las lecturas del Colector Local en sitio sin depender de cobertura celular.
@@ -184,7 +181,7 @@
 ], accent: palette.primary, compact: true)
 
 #speaker-note[
-  Nuestra propuesta de conectividad estandariza la comunicación en banda libre de 2.4 gigahertz mediante Bluetooth Low Energy y Wi-Fi local nativos en el ESP32. Esto reduce costos de hardware, evita instalar torres repetidoras en montaña y permite que cualquier caficultor consulte su lote directamente desde su teléfono, mientras el Gateway sincroniza en segundo plano cuando hay conexión.
+  Nuestra propuesta de conectividad estandariza la comunicación local mediante Bluetooth Low Energy y Wi-Fi en 2.4 gigahertz integrados en el microchip ESP32. Esto reduce costos de hardware, evita instalar torres repetidoras en montaña y permite que cualquier caficultor consulte su lote directamente desde su teléfono, mientras el Gateway sincroniza en segundo plano cuando hay conexión.
 ]
 
 // ═══════════════════════════════════════════
@@ -247,9 +244,9 @@
 // ═══════════════════════════════════════════
 == Pasaporte Digital de Lote: evidencia directa vía QR
 
-#cols(columns: (0.95fr, 1.35fr, 0.95fr), gutter: 14pt)[
+#cols(columns: (1fr, 1.55fr), gutter: 20pt)[
   #align(center)[
-    #image("assets/app-pasaporte-mobile.png", height: 11.6cm, fit: "contain")
+    #image("assets/app-pasaporte-mobile.png", height: 11.8cm, fit: "contain")
   ]
 ][
   #pane-card([Lote Demo `#DIP-2026-042`], [
@@ -260,13 +257,6 @@
   ], accent: palette.primary)
 
   #seed-tag([EUDR Post-2020 Verificado], accent: palette.primary)
-][
-  #conservatory-highlight([Escanear Pasaporte], [
-    #align(center)[
-      #qrcode(lote-qr-data, width: 4.3cm)
-    ]
-    Datos de demostración del lote `#DIP-2026-042`.
-  ], accent: palette.accent)
 ]
 
 #speaker-note[

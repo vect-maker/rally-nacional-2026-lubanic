@@ -2,13 +2,13 @@
   "artifacts": [
     {
       "path": "output/slides.pdf",
-      "sha256": "e37b171d75532e1504025446fb591ecc0019d89e15649f31ce63293c2f7ca4e0",
-      "size": 1042742
+      "sha256": "744a12ca6151325cff18b4490cf216c07786e1fcb4078ed2732ae175db2ef1ab",
+      "size": 1016374
     },
     {
       "path": "output/overview.png",
-      "sha256": "a68b9fafb728e94f81ae84e41266f779094642b6a07838ce5a37c06f0d525ef4",
-      "size": 966274
+      "sha256": "d9d93eab6f35d6714df239ccf1a4bec1aee08f1963f5b2ac2840f2deb3915463",
+      "size": 955819
     },
     {
       "path": "output/pngs/slide_01.png",
@@ -42,13 +42,13 @@
     },
     {
       "path": "output/pngs/slide_07.png",
-      "sha256": "bcc5a9f2365a62426d13ee760ae4ea540bd06ebaad4659629480c5ff84dd7596",
-      "size": 297318
+      "sha256": "dda76c39724052bbf6ec92e5b2d2fb49c652041437ef938efb41eb4fc0f42b99",
+      "size": 297678
     },
     {
       "path": "output/pngs/slide_08.png",
-      "sha256": "6a95c5704c829b6d77876d0252043903d549e7702331f82d607310f7921716bf",
-      "size": 202762
+      "sha256": "d182bb7c3c40e7c65d96e3722940c6edb4c8154d26e018c0e4d8bb772df3ad44",
+      "size": 202377
     },
     {
       "path": "output/pngs/slide_09.png",
@@ -67,8 +67,8 @@
     },
     {
       "path": "output/pngs/slide_12.png",
-      "sha256": "a92cbeed65e7e8ad248c32df94eb1aab9e2d4bad7489cc2c2079af87890dee51",
-      "size": 266546
+      "sha256": "9d4c3d84c728611571a24afa7c0365b9243d6467394731534ce4d8a9f128943b",
+      "size": 243347
     },
     {
       "path": "output/pngs/slide_13.png",
@@ -96,9 +96,9 @@
       "size": 155042
     }
   ],
-  "completed_at": "2026-12-08T21:38:48.963026-06:00",
+  "completed_at": "2026-12-08T21:48:13.821578-06:00",
   "entry": "slides.typ",
-  "entry_sha256": "2f5798f3311acb5438e088d75123326a9c3bda98b6b621e5c03c7a12801561e2",
+  "entry_sha256": "dda39fd398cc5219a265cd76a4bfa7261635af223e784d3c8718b294ee40778a",
   "page_count": 17,
   "schema_version": 1,
   "tool": "typst_compiler.py"
