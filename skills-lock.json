@@ -77,6 +77,13 @@
       "source": "currents-dev/playwright-best-practices-skill",
       "sourceType": "github"
     },
+    "presentation-design": {
+      "commit": "e02ec7e226a6e4f8419fd3b88a1d8e472d421b32",
+      "computedHash": "47862b82a1b4450493d18ead2c64346399152f6f509de170aeca67b97c235dfe",
+      "skillPath": "skills/general/communication/presentation-design/SKILL.md",
+      "source": "jwynia/agent-skills",
+      "sourceType": "github"
+    },
     "reka-ui": {
       "commit": "c58c556bb708349857459167935fce3d01312056",
       "computedHash": "02e2093819db111d3d87508aec62163b5fa51445dd1c8fd25a0ef62e1346d053",
@@ -105,6 +112,13 @@
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
+    "seaslides-typst-slides-skill": {
+      "commit": "dcde5bf6c6875b300e2999fc7766f369a13a67ac",
+      "computedHash": "0a4f181ce84291afbca9a4315dd4782ef6a6ac96978b8cf89edd80ac099d896a",
+      "skillPath": "skills/seaslides-typst-slides-skill/SKILL.md",
+      "source": "touying-typ/seaslides",
+      "sourceType": "github"
+    },
     "supabase-postgres-best-practices": {
       "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
       "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
@@ -117,6 +131,13 @@
       "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "typst": {
+      "commit": "59c0442a4bfa110be7924d9d4035ab774988dcd5",
+      "computedHash": "d7966916ae1896ce290935fb8fcb8961dfc41044901120d1d71bf1528ae13e68",
+      "skillPath": "skills/typst/SKILL.md",
+      "source": "lucifer1004/claude-skill-typst",
       "sourceType": "github"
     },
     "typst-paper": {

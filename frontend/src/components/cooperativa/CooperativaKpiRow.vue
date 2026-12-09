@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+  <section class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
     <div class="relative flex flex-col justify-between overflow-hidden rounded border border-outline-variant/30 bg-surface-container-low p-4 shadow-[0_2px_8px_rgba(62,39,18,0.03)]">
       <div class="flex items-start justify-between">
         <span class="text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">Total Acopiado</span>

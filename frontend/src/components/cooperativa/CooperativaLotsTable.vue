@@ -17,186 +17,146 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="col-span-12 flex flex-col overflow-hidden rounded-lg border border-outline-variant/40 bg-surface-container-lowest shadow-[0_4px_20px_-2px_rgba(62,39,18,0.04)] xl:col-span-8">
-    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/30 bg-surface-container-low px-5 py-4">
+  <div class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/50 bg-surface-container-low px-4 py-4 sm:px-5">
       <div>
-        <h2 class="font-serif text-[20px] font-semibold tracking-tight text-primary">
-          Micro-lotes Recibidos - Trazabilidad y Calidad
+        <h2 class="font-serif text-xl font-semibold tracking-tight text-primary">
+          Micro-lotes Recibidos
         </h2>
-        <p class="mt-0.5 text-[12px] text-on-surface-variant">
+        <p class="mt-0.5 text-xs text-on-surface-variant">
           Control de origen, sensores de fermentación y acreditación oficial
         </p>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="inline-flex rounded border border-outline-variant/40 bg-surface p-0.5">
-          <button
-            type="button"
-            class="rounded px-2.5 py-1 font-mono text-[10px]"
-            :class="
-              activeFilter === 'all'
-                ? 'bg-surface-container-high font-semibold text-primary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface'
-            "
-            @click="$emit('changeFilter', 'all')"
-          >
-            Todos ({{ totalCount }})
-          </button>
-          <button
-            type="button"
-            class="rounded px-2.5 py-1 font-mono text-[10px]"
-            :class="
-              activeFilter === 'qgrade85'
-                ? 'bg-surface-container-high font-semibold text-primary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface'
-            "
-            @click="$emit('changeFilter', 'qgrade85')"
-          >
-            Q-Grade &gt;85
-          </button>
-          <button
-            type="button"
-            class="rounded px-2.5 py-1 font-mono text-[10px]"
-            :class="
-              activeFilter === 'pending'
-                ? 'bg-surface-container-high font-semibold text-primary shadow-xs'
-                : 'text-on-surface-variant hover:text-on-surface'
-            "
-            @click="$emit('changeFilter', 'pending')"
-          >
-            Por Catación
-          </button>
-        </div>
+      <div class="inline-flex rounded border border-outline-variant/60 bg-surface p-0.5">
         <button
           type="button"
-          class="rounded border border-outline-variant/40 p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-primary"
-          title="Exportar CSV"
+          class="rounded px-2.5 py-1 font-mono text-[10px]"
+          :class="
+            activeFilter === 'all'
+              ? 'bg-primary-container font-semibold text-surface'
+              : 'text-on-surface-variant hover:text-primary'
+          "
+          @click="$emit('changeFilter', 'all')"
         >
-          <span class="material-symbols-outlined text-[18px]">file_download</span>
+          Todos ({{ totalCount }})
+        </button>
+        <button
+          type="button"
+          class="rounded px-2.5 py-1 font-mono text-[10px]"
+          :class="
+            activeFilter === 'qgrade85'
+              ? 'bg-primary-container font-semibold text-surface'
+              : 'text-on-surface-variant hover:text-primary'
+          "
+          @click="$emit('changeFilter', 'qgrade85')"
+        >
+          Q-Grade &gt;85
+        </button>
+        <button
+          type="button"
+          class="rounded px-2.5 py-1 font-mono text-[10px]"
+          :class="
+            activeFilter === 'pending'
+              ? 'bg-primary-container font-semibold text-surface'
+              : 'text-on-surface-variant hover:text-primary'
+          "
+          @click="$emit('changeFilter', 'pending')"
+        >
+          Por Catación
         </button>
       </div>
     </div>
 
-    <div class="overflow-x-auto">
+    <div v-if="lots.length === 0" class="p-8 text-center">
+      <p class="font-serif text-base font-semibold text-primary">Sin micro-lotes para este filtro</p>
+      <p class="mt-1 font-mono text-xs text-on-surface-variant">Prueba limpiando la búsqueda o cambiando la pestaña.</p>
+    </div>
+
+    <!-- Mobile card list (< md) -->
+    <div v-else class="divide-y divide-outline-variant/40 md:hidden">
+      <button
+        v-for="lot in lots"
+        :key="lot.id"
+        type="button"
+        class="flex w-full flex-col gap-2 p-4 text-left transition-colors"
+        :class="selectedLotId === lot.id ? 'bg-surface-container-low' : 'hover:bg-surface-container-low/60'"
+        @click="$emit('selectLot', lot.id)"
+      >
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="font-mono text-xs font-bold text-primary">{{ lot.id }}</span>
+            <p class="font-serif text-base font-bold text-primary">{{ lot.farm }}</p>
+            <p class="text-xs text-on-surface-variant">{{ lot.producer }} · {{ lot.variety }} {{ lot.process }}</p>
+          </div>
+          <span
+            class="rounded px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums"
+            :class="
+              lot.scaScore !== null
+                ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant'
+                : 'bg-surface-container-high text-on-surface-variant'
+            "
+          >
+            {{ lot.scaScore !== null ? `SCA ${lot.scaScore}` : 'Pendiente' }}
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant tabular-nums">
+          <span>pH {{ lot.telemetry.ph }} · {{ lot.telemetry.maxTempC }} °C</span>
+          <span class="text-secondary font-semibold">EUDR {{ lot.eudrStatus }}</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Desktop/Tablet data table (md+) -->
+    <div v-if="lots.length > 0" class="hidden overflow-x-auto md:block">
       <table class="w-full border-collapse text-left">
         <thead>
-          <tr class="border-b border-outline-variant/30 bg-surface-container-high/60 text-[11px] font-semibold tracking-wider text-on-surface-variant uppercase">
+          <tr class="border-b border-outline-variant/40 bg-surface-container-high/60 font-mono text-[10px] font-semibold tracking-wider text-on-surface-variant uppercase">
             <th class="px-4 py-3">Lote &amp; Productor</th>
             <th class="px-4 py-3">Variedad / Altura</th>
             <th class="px-4 py-3">Telemetría IoT</th>
             <th class="px-4 py-3">EUDR</th>
             <th class="px-4 py-3">Puntaje Q</th>
-            <th class="px-4 py-3 text-right">Acción</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-outline-variant/20 text-[12px]">
+        <tbody class="divide-y divide-outline-variant/40 text-xs">
           <tr
             v-for="lot in lots"
             :key="lot.id"
             class="cursor-pointer transition-colors"
-            :class="
-              lot.id === selectedLotId
-                ? 'border-l-4 border-l-secondary bg-surface-container-high/30 hover:bg-surface-container-high/50'
-                : 'hover:bg-surface-container-low'
-            "
+            :class="selectedLotId === lot.id ? 'bg-surface-container-low' : 'hover:bg-surface-container-low/50'"
             @click="$emit('selectLot', lot.id)"
           >
-            <td class="px-4 py-3.5">
-              <div class="flex flex-col">
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-[12px] font-bold text-primary">{{ lot.id }}</span>
-                  <span v-if="lot.id === selectedLotId" class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
-                </div>
-                <span class="mt-0.5 text-[14px] font-semibold text-primary">{{ lot.producer }}</span>
-                <span class="font-mono text-[10px] text-on-surface-variant">{{ lot.farm }}</span>
+            <td class="px-4 py-3">
+              <div class="font-mono font-bold text-primary">{{ lot.id }}</div>
+              <div class="font-medium text-on-surface">{{ lot.producer }}</div>
+              <div class="text-[11px] text-on-surface-variant">{{ lot.farm }}</div>
+            </td>
+            <td class="px-4 py-3">
+              <div class="font-semibold text-primary">{{ lot.variety }} · {{ lot.process }}</div>
+              <div class="font-mono text-[11px] tabular-nums text-on-surface-variant">
+                {{ lot.altitudeMsnm.toLocaleString('en-US') }} msnm
               </div>
             </td>
-            <td class="px-4 py-3.5">
-              <div class="flex flex-col">
-                <span class="text-[14px] font-medium text-primary">{{ lot.variety }} · {{ lot.process }}</span>
-                <span class="mt-0.5 font-mono text-[10px] text-on-surface-variant">
-                  {{ lot.altitudeMsnm.toLocaleString('en-US') }} msnm (Dipilto)
-                </span>
+            <td class="px-4 py-3 font-mono text-[11px] tabular-nums">
+              <div class="font-semibold text-secondary">{{ lot.telemetry.telemetryStatus }}</div>
+              <div class="text-on-surface-variant">
+                pH {{ lot.telemetry.ph }} · {{ lot.telemetry.maxTempC }} °C
               </div>
             </td>
-            <td class="px-4 py-3.5">
-              <div class="flex flex-col gap-1">
-                <div class="inline-block w-fit rounded border border-outline-variant/30 bg-surface-container px-2 py-1 font-mono text-[12px] text-on-surface">
-                  pH {{ lot.telemetry.ph }} <span class="text-outline-variant">|</span> {{ lot.telemetry.maxTempC }}°C
-                  <span class="text-outline-variant">|</span> Hum {{ lot.telemetry.humidityPct }}%
-                </div>
-                <span class="flex items-center gap-1 font-mono text-[10px] font-semibold text-secondary">
-                  <span v-if="lot.id === selectedLotId" class="material-symbols-outlined text-[13px]">check_circle</span>
-                  {{ lot.telemetry.telemetryStatus }}
-                </span>
-              </div>
-            </td>
-            <td class="px-4 py-3.5">
-              <span class="inline-flex items-center gap-1 rounded bg-secondary-fixed px-2 py-0.5 font-mono text-[10px] font-semibold text-on-secondary-fixed">
-                <span class="material-symbols-outlined text-[13px]">verified</span>
+            <td class="px-4 py-3">
+              <span class="inline-flex rounded border border-secondary/30 bg-secondary-container/60 px-2 py-0.5 font-mono text-[10px] font-bold text-on-secondary-fixed-variant">
                 {{ lot.eudrStatus }}
               </span>
             </td>
-            <td class="px-4 py-3.5">
-              <div v-if="lot.scaScore !== null" class="flex items-center gap-1.5">
-                <div
-                  class="flex h-7 w-7 items-center justify-center rounded border font-mono text-[12px] font-bold"
-                  :class="
-                    lot.scaScore >= 88
-                      ? 'border-tertiary-container/30 bg-tertiary-fixed text-tertiary'
-                      : 'border-outline-variant/40 bg-surface-container text-primary'
-                  "
-                >
-                  {{ lot.scaScore }}
-                </div>
-                <span class="font-mono text-[10px] text-on-surface-variant">
-                  {{ lot.scaScore >= 88 ? 'Q-Lab' : 'SCA' }}
-                </span>
-              </div>
-              <span
-                v-else
-                class="inline-flex items-center rounded bg-surface-container px-2 py-0.5 font-mono text-[10px] text-on-surface-variant"
-              >
-                Pendiente
+            <td class="px-4 py-3 font-mono font-bold tabular-nums">
+              <span v-if="lot.scaScore !== null" class="text-on-tertiary-fixed-variant">
+                {{ lot.scaScore }} SCA
               </span>
-            </td>
-            <td class="px-4 py-3.5 text-right">
-              <div class="flex items-center justify-end gap-1.5">
-                <RouterLink
-                  to="/visor"
-                  class="rounded border border-outline-variant/40 px-2 py-1 font-mono text-[10px] text-primary hover:bg-surface-container"
-                  title="Ver Curva IoT"
-                  @click.stop
-                >
-                  Curva
-                </RouterLink>
-                <RouterLink
-                  to="/pasaporte"
-                  class="flex items-center gap-1 rounded px-2 py-1 font-mono text-[10px]"
-                  :class="
-                    lot.qrReady
-                      ? 'bg-secondary text-surface shadow-xs'
-                      : 'border border-outline-variant/40 bg-surface-container-high text-primary hover:bg-surface-container-highest'
-                  "
-                  @click.stop
-                >
-                  <span class="material-symbols-outlined text-[13px]">{{ lot.qrReady ? 'qr_code_2' : 'sync' }}</span>
-                  {{ lot.qrReady ? 'QR Listo' : 'Generar QR' }}
-                </RouterLink>
-              </div>
+              <span v-else class="text-outline">Por catación</span>
             </td>
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="flex items-center justify-between border-t border-dashed border-outline-variant/60 bg-surface-container px-4 py-3 font-mono text-[10px] text-on-surface-variant">
-      <div class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
-        <span>Ledger SHA-256: 8f4e...29c1 · Timestamp Gateway: 2026-03-29 10:42:18 CST</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span>Mostrando {{ lots.length }} de {{ totalCount }} lotes</span>
-      </div>
     </div>
   </div>
 </template>

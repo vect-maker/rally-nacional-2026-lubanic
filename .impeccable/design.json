@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T21:00:00-06:00",
+  "title": "Design System: SITRACAFE",
+  "extensions": {
+    "colorMeta": {
+      "espresso-roast": {
+        "role": "primary",
+        "displayName": "Espresso Roast",
+        "canonical": "#261302",
+        "tonalRamp": ["#160b01", "#261302", "#3e2712", "#5c412a", "#765840", "#af8d71", "#e6bfa1", "#ffdcc1"]
+      },
+      "espresso-container": {
+        "role": "primary",
+        "displayName": "Espresso Container",
+        "canonical": "#3e2712",
+        "tonalRamp": ["#160b01", "#261302", "#3e2712", "#5c412a", "#765840", "#af8d71", "#e6bfa1", "#ffdcc1"]
+      },
+      "botanical-canopy": {
+        "role": "secondary",
+        "displayName": "Botanical Canopy",
+        "canonical": "#326942",
+        "tonalRamp": ["#00210c", "#18512c", "#326942", "#376e46", "#589268", "#99d4a4", "#b2eebc", "#d8f8de"]
+      },
+      "burnished-crema-gold": {
+        "role": "tertiary",
+        "displayName": "Burnished Crema Gold",
+        "canonical": "#c58729",
+        "tonalRamp": ["#251400", "#402700", "#643f00", "#915f0c", "#c58729", "#e0a54a", "#ffb957", "#ffddb5"]
+      },
+      "parchment-cream": {
+        "role": "neutral",
+        "displayName": "Parchment Cream",
+        "canonical": "#fef8f4",
+        "tonalRamp": ["#1d1b19", "#32302e", "#4f453d", "#81756c", "#d3c4ba", "#ece7e3", "#f8f3ef", "#fef8f4"]
+      },
+      "crimson-alert": {
+        "role": "error",
+        "displayName": "Crimson Alert",
+        "canonical": "#ba1a1a",
+        "tonalRamp": ["#410002", "#690005", "#93000a", "#ba1a1a", "#de3730", "#ff5449", "#ff897d", "#ffdad6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hub and hero brand titles (SITRACAFE)." },
+      "headline": { "displayName": "Headline", "purpose": "Sticky mobile app-bar wordmarks and section headers." },
+      "title": { "displayName": "Title", "purpose": "Card titles, farm names, and cooperative table headers." },
+      "body": { "displayName": "Body", "purpose": "Descriptions, cupping notes, and inspector details." },
+      "label": { "displayName": "Label / Mono", "purpose": "Telemetry numerals, lot IDs, uppercase badges, and action labels." }
+    },
+    "shadows": [
+      {
+        "name": "sunlight-contrast-shadow",
+        "value": "0 4px 16px -2px rgba(62, 39, 18, 0.08), 0 1px 3px 0 rgba(62, 39, 18, 0.06)",
+        "purpose": "Outdoor legibility for Visor Local field status and sensor cards."
+      },
+      {
+        "name": "header-hairline",
+        "value": "0 1px 3px 0 rgba(62, 39, 18, 0.04)",
+        "purpose": "Subtle separation beneath sticky top bars."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press-scale",
+        "value": "transform 150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Tactile active press feedback (scale 0.95 mobile / 0.98 desktop) on buttons and nav items."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile-mockup", "value": "390px" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast espresso button for primary export, sync, and registration actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/></svg><span>Descargar Certificado PDF</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #3e2712; color: #fef8f4; border: 1px solid #261302; border-radius: 4px; padding: 12px 16px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 1px 2px rgba(38, 19, 2, 0.08); transition: background-color 150ms ease, transform 150ms ease; } .ds-btn-primary:hover { background: #261302; } .ds-btn-primary:focus-visible { outline: 2px solid #261302; outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.96); }"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Low-emphasis parchment button for secondary actions like printing QR batches or sharing lots.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><polyline points=\"6 9 6 2 18 2 18 9\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\"/></svg><span>Imprimir Lote de QRs</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #f8f3ef; color: #261302; border: 1px solid rgba(211, 196, 186, 0.8); border-radius: 4px; padding: 8px 14px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease; } .ds-btn-secondary:hover { background: #f2ede9; } .ds-btn-secondary:focus-visible { outline: 2px solid #261302; outline-offset: 2px; } .ds-btn-secondary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Botanical Verification Badge",
+      "kind": "chip",
+      "refersTo": "badge-status",
+      "description": "Monospace status pill for EUDR verification, SCA qualification, and BLE P2P link health.",
+      "html": "<span class=\"ds-badge-verified\"><span class=\"ds-badge-dot\"></span>BLE P2P · EUDR Verificado</span>",
+      "css": ".ds-badge-verified { display: inline-flex; align-items: center; gap: 6px; background: #b2eebc; color: #18512c; border: 1px solid rgba(50, 105, 66, 0.28); border-radius: 4px; padding: 2px 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 9999px; background: #326942; }"
+    },
+    {
+      "name": "Certificate Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Archival card with corner bracket ticks, parchment-pure surface, and espresso hairline border.",
+      "html": "<div class=\"ds-card-cert\"><div class=\"ds-card-kicker\">LOTE #DIP-2026-042</div><h3 class=\"ds-card-title\">Finca El Paraíso</h3><p class=\"ds-card-body\">Dipilto, Nueva Segovia · 1,450 msnm · Geisha Honey</p></div>",
+      "css": ".ds-card-cert { position: relative; background: #ffffff; color: #1d1b19; border: 1px solid #d3c4ba; border-radius: 8px; padding: 16px; box-shadow: 0 4px 16px -2px rgba(62, 39, 18, 0.08), 0 1px 3px 0 rgba(62, 39, 18, 0.06); } .ds-card-cert::before, .ds-card-cert::after { content: ''; position: absolute; width: 8px; height: 8px; border-color: rgba(62, 39, 18, 0.4); pointer-events: none; } .ds-card-cert::before { top: 4px; left: 4px; border-top: 1.5px solid; border-left: 1.5px solid; } .ds-card-cert::after { bottom: 4px; right: 4px; border-bottom: 1.5px solid; border-right: 1.5px solid; } .ds-card-kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #326942; text-transform: uppercase; } .ds-card-title { margin: 4px 0 2px; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: #261302; } .ds-card-body { margin: 0; font-family: 'Inter', sans-serif; font-size: 13px; color: #4f453d; }"
+    },
+    {
+      "name": "Cooperative Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Warm parchment search field with leading icon and crisp espresso focus ring.",
+      "html": "<div class=\"ds-input-wrap\"><svg class=\"ds-input-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg><input type=\"text\" class=\"ds-input\" placeholder=\"Buscar por ID de Lote, Productor o Parcela...\" /></div>",
+      "css": ".ds-input-wrap { position: relative; width: 100%; max-width: 360px; } .ds-input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #81756c; pointer-events: none; } .ds-input { width: 100%; background: #f8f3ef; color: #1d1b19; border: 1px solid rgba(211, 196, 186, 0.7); border-radius: 4px; padding: 7px 14px 7px 36px; font-family: 'Inter', sans-serif; font-size: 12px; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #81756c; } .ds-input:focus { outline: none; border-color: #261302; box-shadow: 0 0 0 1px #261302; }"
+    },
+    {
+      "name": "Mobile Bottom Nav Item",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Active and resting tab states for the 390px mobile bottom navigation bar.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-item ds-nav-active\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg><span>Passport</span></a><a href=\"#\" class=\"ds-nav-item\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82\"/></svg><span>Telemetry</span></a></nav>",
+      "css": ".ds-nav { display: inline-flex; gap: 12px; background: #f8f3ef; border: 1px solid #d3c4ba; border-radius: 8px; padding: 6px 12px; } .ds-nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; border-radius: 8px; text-decoration: none; color: #4f453d; font-family: 'JetBrains Mono', monospace; font-size: 10px; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; } .ds-nav-item:hover { background: #ece7e3; color: #261302; } .ds-nav-active { background: #3e2712; color: #ffdcc1; font-weight: 700; } .ds-nav-active:hover { background: #261302; color: #ffdcc1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Highland Harvest Dispatch",
+    "overview": "SITRACAFE pairs warm botanical origin storytelling with rugged, offline-first agricultural utility. Every screen is grounded in a sun-warmed parchment canvas and deep roasted-espresso ink, evoking both an export-grade cupping certificate and a field ledger built to stay legible under bright Nicaraguan patio sunlight.\n\nThe visual language balances three distinct operating environments—mobile QR verification for international roasters, offline local telemetry for smallholder producers, and desktop acopio management for cooperatives—through a single shared palette, typographic hierarchy, and tactile border grammar. Rather than cold SaaS grays, neon IoT tropes, or glossy gradients, authority comes from editorial serif headlines, crisp monospace sensor readouts, and restrained botanical/amber status accents.",
+    "keyCharacteristics": [
+      "Warm parchment tonal hierarchy (#fef8f4 to #ded9d5) paired with deep espresso ink (#261302).",
+      "Three-voice typography: Playfair Display for origin and brand authority, Inter for clean UI copy, and JetBrains Mono for telemetry, lot IDs, and uppercase badges.",
+      "Botanical Canopy (#326942) reserved for verified EUDR/local-link health; Burnished Crema Gold (#c58729) for specialty quality and thermal indicators.",
+      "Tactile, certifiable components with hairline sand borders (#d3c4ba), subtle corner brackets, and sunlight-contrast shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Botanical Restraint Rule",
+        "body": "Botanical Canopy (#326942) and Burnished Crema Gold (#c58729) are semantic signals for verification, link health, and specialty quality—never decorative wallpaper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Neutral Rule",
+        "body": "Never introduce cool slate grays or pure #000000 black; all neutrals stay anchored in the espresso-to-parchment warm axis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Telemetry Rule",
+        "body": "All lot IDs (#DIP-2026-042), sensor values (pH 4.3, 35.4 °C), altitudes (1,450 msnm), and verification hashes render in JetBrains Mono so digits align cleanly across cards and tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Viewport Honesty Rule",
+        "body": "Keep mobile-first QR/patio workflows compact and single-column (390px reference frame) and cooperative acopio workflows multi-pane on desktop until the dedicated responsive pass adapts /cooperativa for tablets and narrow screens.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tonal Layering Rule",
+        "body": "Separate adjacent surfaces by stepping along the parchment container ramp and adding a 1px outline-sand border before reaching for drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all backgrounds, surfaces, and text on the warm parchment-to-espresso tonal ramp (#fef8f4 to #261302).",
+      "Do use JetBrains Mono for all telemetry values, lot IDs, altitudes, and uppercase status badges.",
+      "Do preserve archival certificate cues (.cert-corner-corner, Playfair Display headers, hairline borders) when adapting layouts to responsive breakpoints.",
+      "Do reserve Botanical Canopy (#326942) and Burnished Crema Gold (#c58729) for semantic status and quality indicators."
+    ],
+    "donts": [
+      "Don't introduce cold sterile SaaS grays, cool blues, or pure #000000 blacks.",
+      "Don't use glossy gradients, neon IoT glow effects, or heavy multi-layer drop shadows.",
+      "Don't use Playfair Display for dense telemetry tables or small UI controls—keep it for brand and section authority.",
+      "Don't invent placeholder data or remove the Q-Grader external-evaluation framing."
+    ]
+  }
+}

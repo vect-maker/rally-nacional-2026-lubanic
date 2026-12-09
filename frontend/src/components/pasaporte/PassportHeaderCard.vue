@@ -2,47 +2,41 @@
 defineProps<{
   series?: string
   status?: string
+  hashShort?: string
 }>()
 </script>
 
 <template>
   <section
     id="passport"
-    class="cert-corner-corner relative rounded-lg border border-primary-container/20 bg-surface-container-low p-4 shadow-sm"
+    class="cert-corner-corner rounded-xl border border-outline-variant bg-surface-container-low p-5"
   >
-    <div class="mb-2 flex items-start justify-between">
-      <div class="inline-flex items-center gap-1 rounded border border-secondary/30 bg-surface-container-highest/60 px-1.5 py-0.5">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex items-center gap-1.5 rounded border border-secondary/30 bg-secondary-container/60 px-2 py-0.5">
         <span class="material-symbols-outlined fill text-[14px] text-secondary">verified</span>
-        <span class="font-mono text-[9px] font-semibold tracking-wider text-on-secondary-fixed-variant uppercase">
+        <span class="font-mono text-[10px] font-bold tracking-wider text-on-secondary-fixed-variant uppercase">
           Hash SHA-256 Verificado
         </span>
       </div>
-      <div class="flex items-center gap-1 rounded border border-outline-variant/60 px-1.5 py-0.5 font-mono text-[10px] text-primary/70">
-        <span class="material-symbols-outlined text-[13px]">g_translate</span>
-        <span>ES · NIO</span>
-      </div>
+      <span class="font-mono text-[10px] font-medium text-on-surface-variant">
+        {{ hashShort ?? '0x9f3b...d28a' }}
+      </span>
     </div>
 
-    <div class="pt-1 pb-2 text-center">
-      <div class="mb-0.5 text-[10px] font-bold tracking-[0.2em] text-on-tertiary-container uppercase">
-        Certificado Oficial de Cosecha
-      </div>
-      <h1 class="font-serif text-[24px] leading-tight font-semibold tracking-tight text-primary">
-        PASAPORTE DIGITAL DE LOTE
+    <div class="py-1 text-center sm:text-left">
+      <h1 class="font-serif text-2xl leading-tight font-bold tracking-tight text-primary sm:text-3xl">
+        Pasaporte Digital de Lote
       </h1>
-      <div class="mt-1 flex items-center justify-center gap-2">
-        <div class="h-[1px] w-6 bg-outline-variant"></div>
-        <p class="font-mono text-[11px] font-medium tracking-wide text-on-surface-variant">
-          Nicaragua Innova 2026
-        </p>
-        <div class="h-[1px] w-6 bg-outline-variant"></div>
-      </div>
+      <p class="mt-1 font-mono text-[11px] font-medium tracking-wide text-on-surface-variant">
+        Certificado Oficial de Cosecha · Nicaragua Innova 2026
+      </p>
     </div>
 
-    <div class="guilloche-border my-1 h-[3px] w-full opacity-30"></div>
-    <div class="flex items-center justify-between px-1 pt-1 font-mono text-[9px] text-on-surface-variant/80">
+    <div class="guilloche-border my-3 h-[3px] w-full opacity-30"></div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-on-surface-variant">
       <span>SERIE: {{ series ?? 'NIC-NS-2026' }}</span>
-      <span>ESTADO: {{ status ?? 'AUDITADO & LIBERADO' }}</span>
+      <span class="font-semibold text-secondary">ESTADO: {{ status ?? 'AUDITADO & LIBERADO' }}</span>
     </div>
   </section>
 </template>
