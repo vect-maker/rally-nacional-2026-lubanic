@@ -1,0 +1,8 @@
+No,Filename,Width,Height,AspectRatio,SizeKB,Category,LayoutType,ImageArea,TextArea
+1,app-cooperativa-desktop.png,2560,1600,1.60,303.8,Wide landscape,left-right,1260x788,520x960
+2,app-home-desktop.png,2560,1600,1.60,240.3,Wide landscape,left-right,1260x788,520x960
+3,app-pasaporte-mobile.png,780,1688,0.46,112.8,Portrait,left-right,444x960,1336x960
+4,app-visor-mobile.png,780,1688,0.46,125.4,Portrait,left-right,444x960,1336x960
+5,infra-flow.png,2352,462,5.09,78.6,Ultra-wide,top-bottom,1800x354,1800x586
+6,infra-flow.svg,1160,225,5.16,9.9,Ultra-wide,top-bottom,1800x349,1800x591
+7,value-chain.svg,1160,150,7.73,6.7,Ultra-wide,top-bottom,1800x233,1800x707

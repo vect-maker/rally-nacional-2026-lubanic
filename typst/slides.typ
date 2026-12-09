@@ -1,677 +1,386 @@
-#import "@preview/touying:0.8.0": *
+// SITRACAFE — Presentación Ejecutiva (Tema Greenhouse · Touying 0.7.4)
+// Equipo Lubanic · Centro Tecnológico Taller Luban (INATEC)
+// IV Edición del Rally Nacional de Innovación "Nicaragua Innova" 2026
+
+#import "@preview/touying:0.7.4": *
+#import "template.typ": *
 #import "@preview/codetastic:0.2.2": qrcode
-#import "@preview/ficons:0.1.0": make-inline-icons
 
-// Paleta: Café de Especialidad & AgroTech
-#let c-coffee = rgb("#3E2712")       // Café tostado profundo
-#let c-coffee-light = rgb("#F5EBE1") // Tono crema / pergamino
-#let c-green = rgb("#1E5631")        // Verde cafetal / finca
-#let c-green-light = rgb("#E8F3EB")  // Verde suave
-#let c-gold = rgb("#C88A2C")         // Ámbar / dorado especialidad
-#let c-gold-light = rgb("#FDF5E6")   // Fondo ámbar cálido
-#let c-red = rgb("#B22222")          // Alerta crítica
-#let c-red-light = rgb("#FFF5F5")    // Fondo alerta suave
-#let c-dark = rgb("#212529")         // Texto principal
-#let c-muted = rgb("#5A6268")        // Texto secundario contrastado
-#let c-card-bg = rgb("#FFFFFF")      // Blanco tarjetas
-#let c-border = rgb("#DDD7CD")       // Borde suave
-
-// Íconos vectoriales SVG formales alineados a la paleta (Feather / Lucide family)
-#let ic-green  = make-inline-icons(stroke: c-green, stroke-width: 2.2, height: 1.05em, baseline: 0.15em)
-#let ic-coffee = make-inline-icons(stroke: c-coffee, stroke-width: 2.2, height: 1.05em, baseline: 0.15em)
-#let ic-gold   = make-inline-icons(stroke: c-gold, stroke-width: 2.2, height: 1.05em, baseline: 0.15em)
-#let ic-red    = make-inline-icons(stroke: c-red, stroke-width: 2.2, height: 1.05em, baseline: 0.15em)
-#let ic-white  = make-inline-icons(stroke: white, stroke-width: 2.2, height: 1.05em, baseline: 0.15em)
-
-#set text(font: ("Liberation Sans", "Noto Sans", "Cantarell"), size: 13.5pt, fill: c-dark)
-#set par(leading: 0.52em, spacing: 0.55em)
-#set block(spacing: 0.55em)
-#set list(spacing: 0.52em, indent: 0.2em, body-indent: 0.45em)
-#set enum(spacing: 0.52em, indent: 0.2em, body-indent: 0.45em)
-
-#set page(
-  paper: "presentation-16-9",
-  fill: rgb("#FAF8F5"),
-  margin: (x: 1.1cm, top: 0.8cm, bottom: 1.25cm),
-  footer-descent: 25%,
-  header: none,
-  footer: context [
-    #line(length: 100%, stroke: 0.6pt + c-border)
-    #v(3pt)
-    #grid(
-      columns: (1fr, auto),
-      align: (left + horizon, right + horizon),
-      text(size: 9pt, fill: c-muted, [
-        *SITRACAFE* | Equipo Lubanic · Centro Tecnológico Taller Luban (INATEC) · Rally Nicaragua Innova 2026
-      ]),
-      text(size: 9pt, weight: "bold", fill: c-coffee, [
-        #counter(page).display("1 / 1", both: true)
-      ])
-    )
-  ]
+#show: greenhouse-theme.with(
+  aspect-ratio: "16-9",
+  config-common(breakable: false),
+  config-info(
+    title: [SITRACAFE],
+    subtitle: [Sistema Inteligente de Trazabilidad de Café Especial — IoT Offline-First para calidad SCA y cumplimiento EUDR],
+    author: [Equipo Lubanic],
+    institution: [Centro Tecnológico Taller Luban (INATEC) · Rally Nicaragua Innova 2026],
+    date: datetime(year: 2026, month: 12, day: 8),
+  ),
 )
 
-// Helper para tarjetas visuales estilizadas
-#let card(title: none, badge: none, accent: c-green, fill: c-card-bg, body) = {
-  block(
-    width: 100%,
-    radius: 7pt,
-    fill: fill,
-    stroke: 1.1pt + accent.lighten(60%),
-    inset: (x: 11pt, y: 9pt),
-    [
-      #if title != none [
-        #grid(
-          columns: (1fr, auto),
-          align: (left + horizon, right + horizon),
-          text(weight: "bold", size: 11.8pt, fill: accent, title),
-          if badge != none {
-            box(
-              fill: accent,
-              radius: 4pt,
-              inset: (x: 6pt, y: 2.5pt),
-              text(fill: white, size: 8.2pt, weight: "bold", badge)
-            )
-          }
-        )
-        #v(4pt)
-        #line(length: 100%, stroke: 0.6pt + accent.lighten(75%))
-        #v(5pt)
-      ]
-      #text(size: 10.2pt, body)
-    ]
-  )
-}
+#set text(font: "Liberation Sans", size: 16pt)
+#show raw: set text(font: ("DejaVu Sans Mono", "Liberation Mono"))
 
-#let metric-badge(value, label, sub: none, accent: c-coffee) = {
-  block(
-    width: 100%,
-    radius: 7pt,
-    fill: accent.lighten(93%),
-    stroke: 1.1pt + accent.lighten(55%),
-    inset: (x: 9pt, y: 8pt),
-    align(center)[
-      #text(size: 21pt, weight: "bold", fill: accent, value) \
-      #v(2pt)
-      #text(size: 9.8pt, weight: "bold", fill: c-dark, label)
-      #if sub != none [
-        \ #text(size: 8.4pt, fill: c-muted, sub)
-      ]
-    ]
-  )
-}
+// Datos de demostración para el código QR del micro-lote
+#let lote-qr-data = "SITRACAFE - Pasaporte Digital\nLote: #DIP-2026-042\nFinca: El Paraiso (Dipilto, Nueva Segovia)\nVariedad: Geisha | Proceso: Honey\nPuntaje SCA: 88.5 / 100 (Catacion Externa)\npH Fermentacion: 4.3 | Temp Secado Max: 36.8 C\nHumedad Grano: 11.2% | EUDR: Libre Deforestacion\nEquipo: Lubanic (Rally Nicaragua Innova 2026)"
 
-// Helper para teléfonos móviles con captura
-#let phone-mockup(img-path, caption: none, height: 9.5cm) = {
-  align(center)[
-    #rect(
-      radius: 7pt,
-      stroke: 1.2pt + c-coffee.lighten(40%),
-      fill: white,
-      inset: 2pt,
-      outset: 0pt,
-      [
-        #image(img-path, height: height, fit: "contain")
-        #if caption != none [
-          #v(1.5pt)
-          #rect(fill: c-coffee-light, radius: 3.5pt, inset: (x: 5pt, y: 2pt))[
-            #text(size: 8pt, weight: "bold", fill: c-coffee, caption)
-          ]
-        ]
-      ]
-    )
-  ]
-}
+// ═══════════════════════════════════════════
+// SLIDE 1: PORTADA
+// ═══════════════════════════════════════════
+#title-slide()
 
-// Datos de demostración para el código QR
-#let lote-qr-data = ```SITRACAFE - Pasaporte Digital
-Lote: #DIP-2026-042
-Finca: El Paraiso (Dipilto, Nueva Segovia)
-Variedad: Geisha | Proceso: Honey
-Puntaje SCA: 88.5 / 100
-pH Fermentacion: 4.3 (Optimo)
-Temp Secado Max: 36.8 C (< 40 C)
-Humedad Grano: 11.2%
-Certificacion: EUDR Libre Deforestacion
-Equipo: Lubanic (Rally Nicaragua Innova 2026)
-*Nota: Datos estaticos de demostracion*```.text
-
-// ==========================================
-// SLIDE 1: PORTADA EJECUTIVA DE IMPACTO
-// ==========================================
-#align(center)[
-  #rect(
-    radius: 18pt,
-    fill: c-coffee,
-    inset: (x: 18pt, y: 6pt),
-    text(fill: c-gold, size: 10.5pt, weight: "bold", tracking: 0.09em)[
-      DESAFÍOS RALLY NACIONAL DE INNOVACIÓN "NICARAGUA INNOVA" 2026 · INATEC
-    ]
-  )
-  #v(0.2em)
-  #text(size: 38pt, weight: "bold", fill: c-coffee)[SITRACAFE] \
-  #v(-0.15em)
-  #text(size: 18.5pt, weight: "bold", fill: c-green)[Sistema Inteligente de Trazabilidad de Café Especial] \
-  #v(0.1em)
-  #text(size: 11.5pt, fill: c-muted)[
-    Sistema IoT *Offline-First* con microcontroladores ESP32 (IP67) que digitaliza la poscosecha y traduce la telemetría física-química en respaldo científico de calidad *SCA* y cumplimiento europeo *EUDR*.
-  ]
+#speaker-note[
+  Bienvenidos al proyecto SITRACAFE del equipo Lubanic, del Centro Tecnológico Taller Luban de INATEC. Presentamos un sistema inteligente de trazabilidad para café especial diseñado para operar sin internet en el campo nicaragüense, transformando la telemetría poscosecha en evidencia verificable de calidad y cumplimiento internacional.
 ]
 
-#v(0.25em)
+// ═══════════════════════════════════════════
+// SLIDE 2: SECCIÓN 1 — EL PROBLEMA
+// ═══════════════════════════════════════════
+= El Problema: Valor Oculto en la Poscosecha
 
-// Diagrama SVG de la cadena de valor de principio a fin
-#rect(
-  width: 100%,
-  fill: white,
-  radius: 7pt,
-  stroke: 1.1pt + c-border,
-  inset: (x: 8pt, y: 6pt),
-  [
-    #image("assets/value-chain.svg", width: 100%, height: 3.45cm, fit: "contain")
-  ]
-)
+#speaker-note[
+  Comencemos analizando por qué pequeños productores y cooperativas pierden valor comercial incluso cuando cosechan café de alta genética.
+]
 
-#v(0.25em)
+// ═══════════════════════════════════════════
+// SLIDE 3: DATOS Y BRECHA TÉCNICA
+// ═══════════════════════════════════════════
+== Sin datos auditables, el café especial se castiga como genérico
 
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.9em,
-  rect(
-    width: 100%,
-    fill: c-green-light,
-    stroke: 1pt + c-green.lighten(55%),
-    radius: 6pt,
-    inset: (x: 9pt, y: 6pt),
-    [
-      #text(size: 10.2pt, weight: "bold", fill: c-green)[#ic-green.cpu Instrumentación Industrial IP67] \
-      #text(size: 8.8pt, fill: c-dark)[Sondas PT100, DS18B20, electrodo pH industrial, SHT31, BME280 y celda de carga 50 kg.]
-    ]
-  ),
-  rect(
-    width: 100%,
-    fill: c-coffee-light,
-    stroke: 1pt + c-coffee.lighten(55%),
-    radius: 6pt,
-    inset: (x: 9pt, y: 6pt),
-    [
-      #text(size: 10.2pt, weight: "bold", fill: c-coffee)[#ic-coffee.wifi Soberanía y Red Offline-First] \
-      #text(size: 8.8pt, fill: c-dark)[Captura y visor en patio sin internet vía protocolo *Store & Forward*, sin licencias en divisas.]
-    ]
-  ),
-  rect(
-    width: 100%,
-    fill: c-gold-light,
-    stroke: 1pt + c-gold.lighten(45%),
-    radius: 6pt,
-    inset: (x: 9pt, y: 6pt),
-    [
-      #text(size: 10.2pt, weight: "bold", fill: c-gold)[#ic-gold.award Defensa del Precio Prémium] \
-      #text(size: 8.8pt, fill: c-dark)[Evidencia objetiva para mercados de alta gama (récord de *US\$ 140/lb* en Taza de Excelencia).]
-    ]
+#cols(columns: (1fr, 1.05fr), gutter: 18pt)[
+  #stack(spacing: 0.8em,
+    growth-stat([Récord Taza de Excelencia 2026], [US\$ 140/lb], trend: [US\$ 14,000/qq · Compradores de 19 países], accent: palette.primary),
+    pane-card([¿Qué exige el mercado especializado?], [
+      - *Origen trazable:* Finca, altura, variedad y polígono EUDR.
+      - *Proceso medible:* Curvas de fermentación y secado.
+      - *Respaldo técnico:* Puntaje oficial SCA (≥ 80 pts).
+    ], accent: palette.dark),
   )
+][
+  #bloom-box([La Brecha en Beneficios Locales], [
+    - *Registros en papel:* Bitácoras manuales fragmentadas e imposibles de auditar.
+    - *Poscosecha a ciegas:* Sin control de pH (4.2–4.5) ni temperatura de secado (< 40 °C).
+    - *Pérdida de valor:* Sin evidencia técnica, micro-lotes finos se pagan como café genérico.
+  ])
+]
+
+#speaker-note[
+  En el mercado de especialidad, Nicaragua alcanzó un récord de 140 dólares por libra en la Taza de Excelencia 2026. Sin embargo, los compradores pagan por evidencia científica: mantener el pH entre 4.2 y 4.5, no exceder los 40 grados Celsius en el secado y demostrar cumplimiento EUDR libre de deforestación. Hoy, la falta de instrumentación obliga a muchos productores a vender excelente genética como café genérico.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 4: COMPARATIVA COMPETITIVA
+// ═══════════════════════════════════════════
+== SITRACAFE frente a la bitácora en papel y el software extranjero
+
+#cols(columns: (1fr, 1fr, 1.15fr), gutter: 14pt,
+  pane-card([Papel Manual], [
+    - *Captura:* Subjetiva y lenta
+    - *Conectividad:* No aplica
+    - *Costo:* Pérdida de margen
+    - *Soberanía:* Datos dispersos
+    - *Calidad SCA:* Sin respaldo
+  ], accent: palette.iron),
+  pane-card([Software Extranjero], [
+    - *Captura:* Manual o parcial
+    - *Conectividad:* Exige Internet 24/7
+    - *Costo:* Licencias USD altas
+    - *Soberanía:* Nube foránea
+    - *Calidad SCA:* Solo bitácora
+  ], accent: palette.accent),
+  conservatory-highlight([SITRACAFE (Lubanic)], [
+    - *Captura:* Automatizada IoT IP67
+    - *Conectividad:* Offline-First real
+    - *Costo:* C\$ 26,430 MVP accesible
+    - *Soberanía:* 100% del productor
+    - *Calidad SCA:* Modelo físico-químico
+  ], accent: palette.primary),
 )
 
-#v(0.25em)
+#speaker-note[
+  Al comparar nuestras alternativas, el papel manual no resiste auditorías y las plataformas extranjeras como Cropster exigen conectividad constante y licencias costosas en dólares. SITRACAFE combina instrumentación industrial IP67, operación offline-first, soberanía de datos para la cooperativa y un modelo que relaciona telemetría física-química con la calidad organoléptica SCA.
+]
 
-#rect(
-  width: 100%,
-  fill: white,
-  stroke: 1pt + c-gold.lighten(40%),
-  radius: 6pt,
-  inset: (x: 12pt, y: 6pt),
-  grid(
-    columns: (1.1fr, 1.3fr, 1.1fr, 1.1fr),
-    gutter: 0.8em,
-    align: (left + horizon, left + horizon, left + horizon, left + horizon),
-    [
-      #text(size: 8.2pt, fill: c-muted)[#ic-coffee.users EQUIPO & CENTRO] \
-      #text(size: 9.8pt, weight: "bold", fill: c-coffee)[Lubanic · Taller Luban]
-    ],
-    [
-      #text(size: 8.2pt, fill: c-muted)[#ic-green.target DESAFÍO SELECCIONADO] \
-      #text(size: 9.5pt, weight: "bold", fill: c-dark)[Trazabilidad y comercialización del café especial]
-    ],
-    [
-      #text(size: 8.2pt, fill: c-muted)[#ic-gold.layers CATEGORÍA] \
-      #text(size: 9.5pt, weight: "bold", fill: c-dark)[Innovación de Procesos u Organizacional]
-    ],
-    [
-      #text(size: 8.2pt, fill: c-muted)[#ic-coffee.user MENTORA / TUTORA] \
-      #text(size: 9.5pt, weight: "bold", fill: c-dark)[Verónica Josefa Meza Barahona]
-    ]
-  )
+// ═══════════════════════════════════════════
+// SLIDE 5: SECCIÓN 2 — INGENIERÍA IOT
+// ═══════════════════════════════════════════
+= Ingeniería IoT & Red Offline-First
+
+#speaker-note[
+  Ahora veamos cómo funciona la arquitectura de hardware y comunicaciones que hace posible esta trazabilidad en condiciones reales de montaña.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 6: CADENA DE VALOR
+// ═══════════════════════════════════════════
+== Cadena de valor trazable de la finca al tostador global
+
+#align(center)[
+  #image("assets/value-chain.svg", width: 100%, fit: "contain")
+]
+
+#cols(columns: (1fr, 1fr, 1fr), gutter: 14pt,
+  pane-card([1. Instrumentación IP67], [
+    Sondas industriales en finca, fermentación, secado y bodega resistente a humedad extrema.
+  ], accent: palette.primary),
+  pane-card([2. Red Offline-First], [
+    Captura local sin internet mediante protocolo *Store & Forward* en Colector y Gateway.
+  ], accent: palette.dark),
+  pane-card([3. Defensa del Precio], [
+    Respaldo auditable de proceso, polígono EUDR y catación externa Q-Grader vía QR.
+  ], accent: palette.accent),
 )
 
-#pagebreak()
+#speaker-note[
+  SITRACAFE acompaña el grano desde la finca hasta la exportación. Primero capturamos variables críticas con nodos protegidos IP67; luego resguardamos los datos localmente mediante Store and Forward sin depender de internet continuo; y finalmente traducimos esas curvas en un pasaporte digital que defiende el precio prémium ante tostadores internacionales.
+]
 
-// ==========================================
-// SLIDE 2: PLANTEAMIENTO DEL PROBLEMA Y COMPARATIVA
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[El Problema: Asimetría de Datos y Pérdida de Valor] \
-#text(size: 11.2pt, fill: c-muted)[En café de especialidad, el comprador internacional no compra a granel: paga por información científica verificable.]
+// ═══════════════════════════════════════════
+// SLIDE 7: ARQUITECTURA HARDWARE + EDGE
+// ═══════════════════════════════════════════
+== Arquitectura desacoplada: 4 nodos ESP32 IP67 + Store & Forward
 
-#v(0.22em)
+#align(center)[
+  #image("assets/infra-flow.svg", width: 100%, fit: "contain")
+]
 
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.9em,
-  metric-badge([US\$ 140 / lb], [Récord Taza de Excelencia Nicaragua 2026], sub: [Compradores de más de 19 países], accent: c-gold),
-  metric-badge([pH 4.2–4.5 | < 40 °C], [Ventana Biológica y Térmica Crítica], sub: [Control de fermentación y embrión celular], accent: c-coffee),
-  metric-badge([Normativa EUDR], [Exigencia de la Unión Europea], sub: [Geolocalización libre de deforestación], accent: c-green),
+#cols(columns: (1fr, 1fr), gutter: 16pt,
+  pane-card([4 Nodos de Sensores (ESP32 DevKitC)], [
+    - *Finca:* BME280 (clima), humedad de suelo y sonda pH terreno.
+    - *Fermentación:* Electrodo pH líquido industrial + DS18B20.
+    - *Secado:* Sonda PT100, termopar K, SHT31 y celda de carga 50 kg.
+    - *Bodega:* Monitoreo ambiental DHT22 y bus RS-485.
+  ], accent: palette.primary),
+  pane-card([Desacoplamiento Edge-to-Cloud], [
+    - *Cero carga para el productor:* El teléfono nunca sube datos a la nube.
+    - *Colector Local:* Persiste las lecturas en memoria no volátil.
+    - *Gateway de Enlace:* Sincroniza de forma asíncrona con el servidor (Vue 3, Axum, NATS, PostgreSQL) al detectar señal.
+  ], accent: palette.dark),
 )
 
-#v(0.28em)
+#speaker-note[
+  Nuestra arquitectura desacopla la captura en campo de la sincronización en la nube. Cuatro nodos ESP32 con encapsulado IP67 miden clima, pH, temperatura de masa, peso y humedad. Todo se almacena en el Colector Local y el Gateway lo envía de forma asíncrona cuando hay enlace WAN, liberando al caficultor de cualquier tarea técnica de subida.
+]
 
-#grid(
-  columns: (0.98fr, 1.22fr),
-  gutter: 0.9em,
-  card(title: [#ic-red.alert-triangle Brecha Técnica en los Beneficios Locales], badge: [Diagnóstico], accent: c-red, fill: c-red-light)[
-    - *Asimetría y fragmentación:* Levantamiento manual en papel que impide a pequeños productores y cooperativas demostrar la calidad de su marca.
-    - *Riesgo en fermentación:* Descenso de pH desde 6.0 sin instrumentación; caer por debajo de *pH 4.0* provoca sobre-fermentación y arruina la taza.
-    - *Secado térmico a ciegas:* Exceder los *40 °C en la masa* daña irreversiblemente el embrión celular y degrada el puntaje SCA (meta final: *11%–12% humedad*).
-    - *Vulnerabilidad comercial:* Sin curvas auditables, lotes de alta genética se castigan a precio de café convencional.
-  ],
-  card(title: [#ic-coffee.layers Ventaja Competitiva frente a Alternativas], badge: [Diferenciación], accent: c-coffee, fill: white)[
-    #v(1pt)
-    #table(
-      columns: (0.95fr, 0.95fr, 1.05fr, 1.25fr),
-      inset: (x: 5pt, y: 4.5pt),
-      stroke: 0.5pt + c-border,
-      fill: (x, y) => if y == 0 { c-coffee } else if x == 3 { c-green-light } else if calc.odd(y) { rgb("#FAF8F5") } else { white },
-      align: (left + horizon, center + horizon, center + horizon, center + horizon),
-      text(fill: white, weight: "bold", size: 8.3pt)[Criterio],
-      text(fill: white, weight: "bold", size: 8.3pt)[Papel Manual],
-      text(fill: white, weight: "bold", size: 8.3pt)[Sw. Extranjero \ (ej. Cropster)],
-      text(fill: c-gold, weight: "bold", size: 8.5pt)[SITRACAFE \ (Lubanic)],
+// ═══════════════════════════════════════════
+// SLIDE 8: PROPUESTA DE CONECTIVIDAD LOCAL
+// ═══════════════════════════════════════════
+== Conectividad Rural en Banda Libre 2.4 GHz (BLE + Wi-Fi)
 
-      [*Captura Finca*], [Subjetiva / Lenta], [Manual / Parcial], [*Automatizada IoT (IP67)*],
-      [*Conectividad*], [No aplica], [Exige Internet 24/7], [*Offline-First (Store & Forward)*],
-      [*Costo Acceso*], [Pérdida de margen], [Licencias USD caras], [*Accesible (C\$ 26,430 MVP)*],
-      [*Soberanía*], [Datos dispersos], [Nube privada foránea], [*100% Soberano (Productor)*],
-      [*Predicción SCA*], [Nula], [Solo bitácora], [*Algoritmo Físico-Químico*],
-    )
+#cols(columns: (1fr, 1fr, 1fr), gutter: 14pt,
+  pane-card([Banda Libre 2.4 GHz], [
+    Operación en espectro ISM de uso libre, sin torres repetidoras ni infraestructura compleja en montaña.
+  ], accent: palette.primary),
+  pane-card([Silicio Nativo ESP32], [
+    BLE y Wi-Fi integrados de fábrica en el microcontrolador, reduciendo costo y puntos de falla en campo.
+  ], accent: palette.dark),
+  pane-card([Acceso Directo en Patio], [
+    Cualquier smartphone consulta las lecturas del Colector Local en sitio sin depender de cobertura celular.
+  ], accent: palette.accent),
+)
+
+#propagation-box([Propuesta Store & Forward], [
+  Los datos se resguardan localmente en memoria no volátil y el Gateway sincroniza con la nube de forma asíncrona al detectar señal.
+], accent: palette.primary, compact: true)
+
+#speaker-note[
+  Nuestra propuesta de conectividad estandariza la comunicación en banda libre de 2.4 gigahertz mediante Bluetooth Low Energy y Wi-Fi local nativos en el ESP32. Esto reduce costos de hardware, evita instalar torres repetidoras en montaña y permite que cualquier caficultor consulte su lote directamente desde su teléfono, mientras el Gateway sincroniza en segundo plano cuando hay conexión.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 9: SECCIÓN 3 — TRES EXPERIENCIAS
+// ═══════════════════════════════════════════
+= Tres Experiencias para Tres Realidades
+
+#speaker-note[
+  La plataforma adapta su interfaz a cada usuario de la cadena: el productor en el patio, el equipo de acopio en la cooperativa y el comprador internacional.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 10: VISOR LOCAL DEL PRODUCTOR
+// ═══════════════════════════════════════════
+== Visor Local del Productor: monitoreo en patio sin internet
+
+#cols(columns: (1fr, 1.55fr), gutter: 20pt)[
+  #align(center)[
+    #image("assets/app-visor-mobile.png", height: 11.8cm, fit: "contain")
   ]
-)
+][
+  #pane-card([Operación Offline en Finca (`/visor`)], [
+    - *Conexión directa BLE / Wi-Fi:* Lectura instantánea del Colector Local sin cobertura celular.
+    - *Control de fermentación:* Semáforo de acidez en ventana óptima *pH 4.2–4.5*.
+    - *Alerta térmica preventiva:* Aviso inmediato antes de superar los *40 °C* en secado.
+    - *Transparencia de estado:* Muestra sincronización *Store & Forward* real sin prometer nube falsa.
+  ], accent: palette.primary)
 
-#v(0.25em)
+  #growth-stat([Rol del Celular], [Solo Lectura], trend: [Cero responsabilidad de subida a la nube], accent: palette.accent, compact: true)
+]
 
-#rect(
-  width: 100%,
-  fill: c-gold-light,
-  stroke: 1.1pt + c-gold,
-  radius: 6pt,
-  inset: (x: 12pt, y: 6pt),
-  grid(
-    columns: (auto, 1fr),
-    gutter: 10pt,
-    align: (left + horizon, left + horizon),
-    text(size: 16pt)[#ic-gold.award],
-    [
-      #text(size: 10.2pt, weight: "bold", fill: c-coffee)[Factor Diferenciador Definitivo:]
-      #text(size: 9.8pt, fill: c-dark)[ Traduce de forma inédita la telemetría física y química del beneficiado en una *métrica predictiva de calidad organoléptica bajo estándares SCA*, democratizando la trazabilidad sin depender de cobertura celular.]
-    ]
-  )
-)
+#speaker-note[
+  El Visor Local del Productor está pensado para usarse en el patio o beneficio húmedo sin internet. Conectado por Bluetooth al Colector Local, el caficultor monitorea en tiempo real el pH de fermentación y la temperatura del secador, recibiendo alertas preventivas antes de dañar el lote, sin asumir ninguna responsabilidad de sincronización hacia la nube.
+]
 
-#pagebreak()
+// ═══════════════════════════════════════════
+// SLIDE 11: PORTAL DE COOPERATIVA
+// ═══════════════════════════════════════════
+== Portal de Cooperativa: acopio, EUDR y catación Q-Grader
 
-// ==========================================
-// SLIDE 3: INGENIERÍA DE HARDWARE Y ARQUITECTURA
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[Ingeniería del Sistema: Hardware IP67 y Red Offline-First] \
-#text(size: 11.2pt, fill: c-muted)[Dispositivos basados en ESP32 con sensores industriales y protocolo Store & Forward para zonas montañosas.]
-
-#v(0.22em)
-
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  gutter: 0.85em,
-  card(title: [#ic-green.cpu 1. Fermentación y Finca], badge: [Finca & Pila], accent: c-green)[
-    - *Electrodo de pH líquido industrial* con módulo amplificador para monitoreo continuo en pila.
-    - *Sonda DS18B20 impermeable* de acero inoxidable para temperatura de masa en fermentación.
-    - *Estación agroclimática BME280*, sensor capacitivo v1.2 y sonda de pH de terreno en finca.
-  ],
-  card(title: [#ic-coffee.thermometer 2. Secado Solar y Peso], badge: [Precisión SPI], accent: c-coffee)[
-    - *Sonda de platino PT100* (convertidor SPI MAX31865) + *Termopar Tipo K* (MAX31855) en secadora.
-    - *Sensores SHT31 y DHT22* para curvas de humedad relativa en carpa solar y bodega de acopio.
-    - *Celda de carga de 50 kg (HX711)* para pesaje de precisión y control de merma del grano.
-  ],
-  card(title: [#ic-gold.shield 3. Blindaje IP67 y Nube], badge: [Store & Forward], accent: c-gold)[
-    - *4 Nodos ESP32 DevKitC* en *gabinetes herméticos IP67* con aislamiento óptico *PC817* y bus *RS-485*.
-    - *Red local 2.4 GHz (BLE / Wi-Fi AP)* 100% libre de licencias TELCOR + memoria flash en frío.
-    - *Servidor Cloud Azure VM (B2s):* Backend en *Rust (Axum)*, *NATS* (eventos), *PostgreSQL* y frontend *Vue 3 / Vite* con motor QR.
+#cols(columns: (1.55fr, 1fr), gutter: 18pt)[
+  #align(center)[
+    #image("assets/app-cooperativa-desktop.png", width: 100%, fit: "contain")
   ]
-)
+][
+  #pane-card([Estación de Acopio (`/cooperativa`)], [
+    - *Recepción de micro-lotes:* Auditoría de curvas pH, temperatura y peso desde bodega.
+    - *Validación EUDR:* Polígono georreferenciado libre de deforestación post-2020.
+    - *Neutralidad Q-Grader:* Aloja puntajes de laboratorios externos certificados (no autoevalúa).
+    - *Etiquetado QR:* Generación lista para sacos GrainPro de 69 kg.
+  ], accent: palette.dark)
+]
 
-#v(0.3em)
+#speaker-note[
+  En la estación de acopio, el personal de la cooperativa utiliza el Portal de Cooperativa en escritorio para consolidar micro-lotes, validar los polígonos satelitales EUDR y registrar los dictámenes emitidos por catadores Q-Grader externos e independientes. Desde aquí se imprimen las etiquetas QR para los sacos de exportación.
+]
 
-#rect(
-  width: 100%,
-  fill: white,
-  radius: 7pt,
-  stroke: 1.1pt + c-border,
-  inset: (x: 8pt, y: 7pt),
-  [
-    #image("assets/infra-flow.svg", width: 100%, height: 5.8cm, fit: "contain")
-    #v(2pt)
+// ═══════════════════════════════════════════
+// SLIDE 12: PASAPORTE DIGITAL DE LOTE
+// ═══════════════════════════════════════════
+== Pasaporte Digital de Lote: evidencia directa vía QR
+
+#cols(columns: (0.95fr, 1.35fr, 0.95fr), gutter: 14pt)[
+  #align(center)[
+    #image("assets/app-pasaporte-mobile.png", height: 11.6cm, fit: "contain")
+  ]
+][
+  #pane-card([Lote Demo `#DIP-2026-042`], [
+    - *Origen:* Finca El Paraíso, Dipilto (1,450 msnm).
+    - *Perfil:* Geisha Honey · *88.5 pts SCA* (Q-Lab externo).
+    - *Telemetría:* pH 4.3 · Secado 36.8 °C · Humedad 11.2%.
+    - *Acceso universal:* Web móvil sin instalar aplicaciones.
+  ], accent: palette.primary)
+
+  #seed-tag([EUDR Post-2020 Verificado], accent: palette.primary)
+][
+  #conservatory-highlight([Escanear Pasaporte], [
     #align(center)[
-      #text(size: 8.8pt, fill: c-muted)[*Arquitectura Desacoplada en 4 Capas:* Nodos Sensores Industriales (C/C++) $arrow.r$ Colector Hub Local $arrow.r$ Gateway Store & Forward $arrow.r$ Servidor Cloud Integrado Azure VM]
+      #qrcode(lote-qr-data, width: 4.3cm)
     ]
-  ]
+    Datos de demostración del lote `#DIP-2026-042`.
+  ], accent: palette.accent)
+]
+
+#speaker-note[
+  Finalmente, el comprador o tostador internacional escanea el código QR del saco o bolsa y abre el Pasaporte Digital de Lote en su navegador, sin instalar ninguna aplicación. En pantalla verifica el origen en Dipilto, la variedad Geisha, el cumplimiento EUDR, las curvas de beneficiado y el puntaje SCA de 88.5 certificado por laboratorio externo.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 13: SECCIÓN 4 — VIABILIDAD Y EQUIPO
+// ═══════════════════════════════════════════
+= Viabilidad, Plan y Equipo
+
+#speaker-note[
+  Cerramos nuestra presentación con la viabilidad financiera del prototipo mínimo viable, su modelo de sostenibilidad y el equipo multidisciplinario detrás de SITRACAFE.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 14: PRESUPUESTO, CANVAS Y RUTA
+// ═══════════════════════════════════════════
+== Presupuesto MVP accesible (C\$ 26,430) y ruta de 6 meses
+
+#cols(columns: (1fr, 1fr, 1fr, 1fr), gutter: 12pt,
+  growth-stat([Presupuesto MVP], [C\$ 26,430], trend: [Prototipo completo], accent: palette.primary),
+  growth-stat([Hardware IP67], [C\$ 14,230], trend: [54% · 4 ESP32 + sondas], accent: palette.dark),
+  growth-stat([Cloud y Software], [C\$ 12,200], trend: [46% · Azure 12m + API], accent: palette.accent),
+  growth-stat([Escalamiento], [1,500+], trend: [Meta desde 150 pilotos], accent: palette.primary),
 )
 
-#pagebreak()
-
-// ==========================================
-// SLIDE 4: VISOR LOCAL DEL PRODUCTOR (OFFLINE)
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[En la Finca: Visor Móvil del Productor y Alertas en Patio] \
-#text(size: 11.2pt, fill: c-muted)[El caficultor audita sus pilas y secadores conectándose por Wi-Fi/BLE al Colector Local sin consumir internet ni saldo.]
-
-#v(0.22em)
-
-#grid(
-  columns: (1.22fr, 0.75fr, 0.75fr),
-  gutter: 0.85em,
-  [
-    #card(title: [#ic-green.activity Semáforo Biológico de Fermentación], badge: [Control pH], accent: c-green)[
-      Monitoreo de la curva de acidificación desde *pH 6.0* hasta el punto de lavado:
-      #v(2pt)
-      #grid(
-        columns: (1fr, 1fr, 1fr),
-        gutter: 6pt,
-        rect(width: 100%, fill: c-green-light, stroke: 0.8pt + c-green, radius: 4pt, inset: 5pt, align(center)[
-          #text(size: 8.8pt, weight: "bold", fill: c-green)[pH 4.2 – 4.5] \
-          #text(size: 7.8pt)[Óptimo Lavado]
-        ]),
-        rect(width: 100%, fill: c-gold-light, stroke: 0.8pt + c-gold, radius: 4pt, inset: 5pt, align(center)[
-          #text(size: 8.8pt, weight: "bold", fill: c-coffee)[pH 4.1] \
-          #text(size: 7.8pt)[Aviso Preventivo]
-        ]),
-        rect(width: 100%, fill: c-red-light, stroke: 0.8pt + c-red, radius: 4pt, inset: 5pt, align(center)[
-          #text(size: 8.8pt, weight: "bold", fill: c-red)[pH < 4.0] \
-          #text(size: 7.8pt)[Sobre-fermentado]
-        ])
-      )
-      #v(2pt)
-      - *Prevención de defectos:* Elimina la subjetividad y protege la puntuación SCA.
-    ]
-    #v(0.22em)
-    #card(title: [#ic-coffee.thermometer Control Térmico y Humedad en Secadora], badge: [Máx. 40 °C], accent: c-coffee)[
-      - *Protección del embrión:* Alarma preventiva si la masa se acerca al umbral crítico de *40 °C* (sondas PT100 / Termopar K).
-      - *Estabilidad de secado:* Guía la deshidratación hasta el *11% – 12% de humedad* en grano pergamino y registra el peso en celda de 50 kg.
-    ]
-    #v(0.22em)
-    #card(title: [#ic-gold.hard-drive Resguardo Autónomo (Store & Forward)], badge: [Cero Pérdidas], accent: c-gold)[
-      - *1,840+ lecturas en frío:* El teléfono es solo un visor; el Colector Local guarda y despacha los paquetes asíncronamente cuando hay enlace WAN.
-    ]
-  ],
-  [
-    #phone-mockup("assets/mockup-visor-fase1.png", caption: [Pila: pH 4.3 Óptimo & Curva 36h], height: 9.5cm)
-  ],
-  [
-    #phone-mockup("assets/mockup-visor-fase2.png", caption: [Secador Solar (< 40°C) & Hub Local], height: 9.5cm)
-  ]
+#cols(columns: (1fr, 1fr), gutter: 16pt,
+  pane-card([Sostenibilidad CANVAS (3 Ingresos)], [
+    - *Kits IoT de bajo costo* para fincas y beneficios húmedos.
+    - *Suscripción accesible* a cooperativas por pasaportes QR ilimitados.
+    - *Servicio técnico local* de calibración de sondas ciclo a ciclo.
+  ], accent: palette.accent),
+  pane-card([Plan de Implementación (6 Meses)], [
+    - *Meses 1–2:* Ensamble IP67 y firmware C en ESP32.
+    - *Meses 3–4:* Backend Azure, motor QR y portal web.
+    - *Meses 5–6:* Piloto en campo con productores y Q-Graders.
+  ], accent: palette.primary),
 )
 
-#pagebreak()
+#speaker-note[
+  El presupuesto total del prototipo mínimo viable es de 26,430 córdobas, dividido en 14,230 para hardware industrial y 12,200 para infraestructura cloud en Azure y desarrollo de software. El modelo CANVAS se sostiene mediante la venta de kits IoT, suscripciones accesibles para cooperativas y mantenimiento técnico local, con un plan de ejecución de seis meses hacia tres cooperativas piloto.
+]
 
-// ==========================================
-// SLIDE 5: PORTAL DE COOPERATIVA Y CATACIÓN Q-GRADER
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[Acopio Cooperativo, Catación Q-Grader y Norma EUDR] \
-#text(size: 11.2pt, fill: c-muted)[Consolidación regional de micro-lotes, certificación sensorial oficial y cumplimiento de exportación.]
+// ═══════════════════════════════════════════
+// SLIDE 15: EQUIPO MULTIDISCIPLINARIO
+// ═══════════════════════════════════════════
+== Equipo Lubanic · Centro Tecnológico Taller Luban (INATEC)
 
-#v(0.22em)
+#cols(columns: (1fr, 1fr), gutter: 14pt,
+  pane-card([Herman José Rodríguez González], [
+    - Técnico Superior en Mecatrónica
+    - *Rol:* Líder de Proyecto
+  ], accent: palette.primary),
+  pane-card([Pablo Alejandro Mayorga López], [
+    - Técnico Superior en Automatización Eléctrica
+    - *Rol:* Investigador
+  ], accent: palette.dark),
+)
 
-#grid(
-  columns: (1.12fr, 1.58fr),
-  gutter: 0.85em,
-  [
-    #card(title: [#ic-coffee.package Recepción Cooperativa], badge: [485.6 Quintales], accent: c-coffee)[
-      - *Trazabilidad multi-finca:* Recepción de micro-lotes asociando a cada productor su historial físico y químico inalterable.
-      - *94.8% de consistencia técnica:* Verificación automática de que las curvas de fermentación y secado cumplieron el protocolo.
-    ]
-    #v(0.22em)
-    #card(title: [#ic-gold.award Laboratorios y Q-Graders], badge: [Puntaje SCA ≥ 80], accent: c-gold)[
-      - *Certificación sensorial oficial:* Los profesionales Q-Graders ingresan el perfil organoléptico (fragancia, acidez, cuerpo y puntaje SCA).
-      - *Vínculo científico:* La nota en taza queda respaldada por las curvas reales de poscosecha para justificar precios prémium.
-    ]
-    #v(0.22em)
-    #card(title: [#ic-green.globe Norma EUDR y Alianzas País], badge: [Cero Deforestación], accent: c-green)[
-      - *Geolocalización EUDR:* Polígonos auditados libres de deforestación post-2020 (Dipilto, 1,420 msnm) para ingreso a la Unión Europea.
-      - *Articulación institucional:* Alineado con *CONATRADEC* y el Sistema Nacional de Producción; impresión de etiquetas QR para sacos GrainPro.
-    ]
-  ],
-  [
+#cols(columns: (1fr, 1fr), gutter: 14pt,
+  pane-card([José Daniel Miranda Pérez], [
+    - Aplicación de desarrollo con Microcontroladores
+    - *Rol:* Multimedia y Firmware
+  ], accent: palette.accent),
+  pane-card([Mauro Santiago Espinoza Rodríguez], [
+    - Técnico Superior en Manufactura Industrial
+    - *Rol:* Investigador
+  ], accent: palette.primary),
+)
+
+#propagation-box([Desafío & Tutoría], [
+  *Desafío:* Trazabilidad y comercialización del café especial (Innovación de Procesos u Organizacional) · *Tutoría:* Verónica Josefa Meza Barahona.
+], accent: palette.dark, compact: true)
+
+#speaker-note[
+  Nuestro equipo multidisciplinario Lubanic del Centro Tecnológico Taller Luban reúne especialidades en mecatrónica, automatización eléctrica, microcontroladores y manufactura industrial.
+]
+
+// ═══════════════════════════════════════════
+// SLIDE 16: VISTA PREVIA EN LÍNEA (QR)
+// ═══════════════════════════════════════════
+== Vista Previa Interactiva en Línea
+
+#cols(columns: (1fr, 1.45fr), gutter: 18pt)[
+  #conservatory-highlight([Escanear Demo Web], [
     #align(center)[
-      #rect(
-        radius: 7pt,
-        stroke: 1.3pt + c-coffee.lighten(40%),
-        fill: white,
-        inset: 2.5pt,
-        [
-          #image("assets/mockup-cooperativa.png", height: 9.15cm, fit: "contain")
-        ]
-      )
-      #v(2pt)
-      #text(size: 8.4pt, fill: c-muted)[*Portal Administrativo (Vue 3 Web HTTPS / App Desktop Tauri)* · Gestión de Micro-lotes, Q-Graders y Etiquetado QR]
-      #v(4pt)
-      #grid(
-        columns: (1fr, 1fr, 1fr),
-        gutter: 6pt,
-        rect(width: 100%, fill: c-coffee-light, stroke: 0.8pt + c-coffee.lighten(50%), radius: 5pt, inset: (x: 6pt, y: 5pt))[
-          #text(size: 8.8pt, weight: "bold", fill: c-coffee)[#ic-coffee.database Registro Inmutable] \
-          #text(size: 7.8pt, fill: c-dark)[Hash SHA-256 por lote]
-        ],
-        rect(width: 100%, fill: c-gold-light, stroke: 0.8pt + c-gold.lighten(40%), radius: 5pt, inset: (x: 6pt, y: 5pt))[
-          #text(size: 8.8pt, weight: "bold", fill: c-coffee)[#ic-gold.award Dictamen Oficial Q] \
-          #text(size: 7.8pt, fill: c-dark)[Laboratorio certificado SCA]
-        ],
-        rect(width: 100%, fill: c-green-light, stroke: 0.8pt + c-green.lighten(50%), radius: 5pt, inset: (x: 6pt, y: 5pt))[
-          #text(size: 8.8pt, weight: "bold", fill: c-green)[#ic-green.printer Etiquetado Térmico] \
-          #text(size: 7.8pt, fill: c-dark)[Impresión QR para exportación]
-        ]
-      )
+      #qrcode("https://sitracafe.netlify.app/", width: 5.0cm)
     ]
-  ]
-)
-
-#pagebreak()
-
-// ==========================================
-// SLIDE 6: PASAPORTE DIGITAL DEL MICRO-LOTE (QR)
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[El Pasaporte Digital en el Empaque de Exportación] \
-#text(size: 11.2pt, fill: c-muted)[Canal directo entre el productor nicaragüense y los tostadores globales mediante códigos QR dinámicos en el saco.]
-
-#v(0.22em)
-
-#grid(
-  columns: (1.06fr, 0.74fr, 0.74fr, 1.06fr),
-  gutter: 0.7em,
-  [
-    #rect(
-      width: 100%,
-      fill: white,
-      radius: 7pt,
-      stroke: 1.3pt + c-gold,
-      inset: (x: 9.5pt, y: 8pt),
-      [
-        #grid(
-          columns: (1fr, auto),
-          align: (left + horizon, right + horizon),
-          text(size: 12pt, weight: "bold", fill: c-coffee)[#raw("#DIP-2026-042")],
-          rect(fill: c-green, radius: 3.5pt, inset: (x: 5pt, y: 2pt), text(fill: white, size: 8.2pt, weight: "bold")[SCA 88.5])
-        )
-        #v(1.5pt)
-        #line(length: 100%, stroke: 0.6pt + c-gold.lighten(50%))
-        #v(2pt)
-        
-        #text(size: 8.4pt, fill: c-muted)[#ic-coffee.map-pin Origen & Productor] \
-        #text(size: 10.4pt, weight: "bold", fill: c-dark)[Finca El Paraíso · 1,450 msnm] \
-        #text(size: 9.2pt, fill: c-dark)[Mateo Gutiérrez · Dipilto, Nueva Segovia]
-        
-        #v(2.5pt)
-        #text(size: 8.4pt, fill: c-muted)[#ic-coffee.tag Variedad, Proceso & Lote] \
-        #text(size: 10.2pt, weight: "bold", fill: c-coffee)[Geisha · Proceso Honey (15 Qq Oro)]
-        
-        #v(2.5pt)
-        #line(length: 100%, stroke: 0.5pt + c-border)
-        #v(2pt)
-        
-        #text(size: 9.4pt, weight: "bold", fill: c-green)[#ic-green.shield Evidencia Científica en Origen:]
-        #v(1pt)
-        #text(size: 8.9pt)[
-          - *Puntaje Q-Grader:* 88.5 pts (Jazmín, cítrico, meloso).
-          - *Curva pH Fermentación:* 6.0 $arrow.r$ 4.3 Óptimo (36h).
-          - *Temp. Máx. Secado:* 36.8 °C (Embrión intacto < 40 °C).
-          - *Humedad final:* 11.2% en saco GrainPro 69 kg.
-          - *Geolocalización EUDR:* Polígono libre deforestación.
-        ]
-        #v(2.5pt)
-        #rect(
-          fill: c-green-light,
-          stroke: 0.5pt + c-green.lighten(40%),
-          radius: 3.5pt,
-          inset: (x: 5pt, y: 2pt),
-          align(center)[
-            #text(size: 7.8pt, weight: "bold", fill: c-green)[#ic-green.check-circle Hash SHA-256 Verificado en Servidor]
-          ]
-        )
-      ]
-    )
-  ],
-  [
-    #phone-mockup("assets/mockup-pasaporte-calidad.png", caption: [Origen & Dictamen SCA 88.5], height: 9.5cm)
-  ],
-  [
-    #phone-mockup("assets/mockup-pasaporte-telemetria.png", caption: [Curvas IoT & Polígono EUDR], height: 9.5cm)
-  ],
-  [
-    #rect(
-      width: 100%,
-      fill: white,
-      radius: 7pt,
-      stroke: 1.3pt + c-coffee,
-      inset: (x: 8.5pt, y: 8pt),
-      align(center)[
-        #rect(fill: c-coffee, radius: 3.5pt, inset: (x: 7pt, y: 2.5pt))[
-          #text(size: 8.8pt, weight: "bold", fill: c-gold)[#ic-gold.smartphone CANAL QR EN EMPAQUE]
-        ]
-        #v(2.5pt)
-        #qrcode(lote-qr-data, width: 3.35cm)
-        #v(2pt)
-        #text(size: 9.6pt, weight: "bold", fill: c-coffee)[Transparencia para el Comprador] \
-        #text(size: 8.2pt, fill: c-muted)[Escaneo directo en sacos y bolsas de exportación]
-        #v(2.5pt)
-        #line(length: 100%, stroke: 0.5pt + c-border)
-        #v(2pt)
-        #align(left)[
-          #text(size: 8.2pt, fill: c-dark)[
-            *¿Qué audita el tostador internacional?* \
-            1. *Datos crudos:* Curvas térmicas y pH de origen. \
-            2. *Calidad:* Certificado oficial de laboratorio Q. \
-            3. *Legalidad UE:* Coordenadas satelitales EUDR.
-          ]
-        ]
-        #v(2pt)
-        #rect(
-          width: 100%,
-          fill: c-gold-light,
-          stroke: 0.6pt + c-gold,
-          radius: 3.5pt,
-          inset: (x: 5pt, y: 2pt),
-          text(size: 7.8pt, weight: "bold", fill: c-coffee)[Lectura universal iOS / Android sin instalar App]
-        )
-      ]
-    )
-  ]
-)
-
-#v(0.25em)
-
-#rect(
-  width: 100%,
-  fill: c-coffee-light,
-  stroke: 1pt + c-coffee.lighten(50%),
-  radius: 6pt,
-  inset: (x: 12pt, y: 6pt),
-  grid(
-    columns: (auto, 1fr),
-    gutter: 10pt,
-    align: (left + horizon, left + horizon),
-    text(size: 14pt)[#ic-coffee.globe],
-    [
-      #text(size: 9.8pt, weight: "bold", fill: c-coffee)[Vínculo Directo Finca – Tostador Global:]
-      #text(size: 9.4pt, fill: c-dark)[ Al escanear el código QR del saco GrainPro o bolsa tostada, compradores en más de 19 países auditan en tiempo real la identidad del productor, el dictamen Q-Grader y las curvas de poscosecha.]
+    #align(center)[
+      #link("https://sitracafe.netlify.app/")[`https://sitracafe.netlify.app/`]
     ]
-  )
-)
+  ], accent: palette.primary)
+][
+  #pane-card([Explora la interfaz desde tu dispositivo], [
+    - *Visor Local (`/visor`):* Telemetría de pH y alertas térmicas.
+    - *Cooperativa (`/cooperativa`):* Acopio, EUDR y catación Q.
+    - *Pasaporte (`/pasaporte`):* Trazabilidad del lote `#DIP-2026-042`.
+  ], accent: palette.dark)
 
-#pagebreak()
+  #terracotta-box([Aviso de Demostración], [
+    *Solo vista previa de interfaz:* Esta plataforma web es una demostración interactiva con datos simulados; aún no está implantada en producción con hardware IoT en vivo.
+  ])
+]
 
-// ==========================================
-// SLIDE 7: VIABILIDAD, PRESUPUESTO, CANVAS Y EQUIPO
-// ==========================================
-#text(size: 21pt, weight: "bold", fill: c-coffee)[Viabilidad Económica, Modelo CANVAS, Plan y Equipo] \
-#text(size: 11.2pt, fill: c-muted)[Prototipo técnico mínimo viable de bajo costo con alto potencial de escalabilidad nacional.]
+#speaker-note[
+  Les invitamos a escanear este código QR para explorar la vista previa interactiva de SITRACAFE en sitracafe.netlify.app. Aclaramos que se trata únicamente de una demostración de la interfaz con datos simulados, ya que el sistema aún no está implantado en producción con sensores en campo.
+]
 
-#v(0.2em)
+// ═══════════════════════════════════════════
+// SLIDE 17: CIERRE
+// ═══════════════════════════════════════════
+#ending-slide[¡Muchas Gracias!]
 
-#grid(
-  columns: (1fr, 1fr, 1fr, 1fr),
-  gutter: 0.75em,
-  metric-badge([150 $arrow.r$ 1,500+], [Caficultores Beneficiados], sub: [3 cooperativas piloto a escala país], accent: c-green),
-  metric-badge([C\$ 26,430], [Presupuesto Total MVP], sub: [C\$ 14,230 HW + C\$ 12,200 Cloud], accent: c-gold),
-  metric-badge([6 Meses], [Plan de Implementación], sub: [3 etapas de validación en campo], accent: c-coffee),
-  metric-badge([4 KPIs Éxito], [Medición de Impacto], sub: [+Precio, Adopción, Consistencia y QR], accent: c-green),
-)
-
-#v(0.24em)
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 0.85em,
-  card(title: [#ic-gold.briefcase Presupuesto MVP y Sostenibilidad (CANVAS)], badge: [Modelo de Negocio], accent: c-gold, fill: white)[
-    - *Desglose de Inversión Prototipo (C\$ 26,430):*
-      - *1. Hardware Industrial (C\$ 14,230 · 54%):* 4 ESP32, sondas pH/PT100/HX711/BME280, gabinetes IP67, PCB CNC y ensamble.
-      - *2. Software y Cloud (C\$ 12,200 · 46%):* Servidor Azure VM (B2s) por 12 meses (C\$ 7,200) + desarrollo API, BD y plataforma (C\$ 5,000).
-    - *3 Fuentes de Ingresos Sostenibles:*
-      + *Venta de Kits IoT* de captura a bajo costo para productores.
-      + *Suscripción accesible* a cooperativas/exportadores por pasaportes QR ilimitados en la nube.
-      + *Servicio técnico local* de calibración de electrodos de pH y sensores ciclo tras ciclo.
-  ],
-  card(title: [#ic-green.calendar Plan de Implementación (6 Meses) y Mitigación], badge: [Ruta Crítica], accent: c-green, fill: c-green-light)[
-    - *Etapa 1 (Meses 1–2) · Hardware y Firmware C:* Ensamble de los 4 nodos ESP32, sensores físicos/químicos y programación en C.
-    - *Etapa 2 (Meses 3–4) · Cloud Azure y Motor QR:* Servidor integrado (Vue 3/Vite, Axum, NATS, PostgreSQL) y generador dinámico QR.
-    - *Etapa 3 (Meses 5–6) · Validación Piloto en Campo:* Despliegue y usabilidad con productores, cooperativas socias y catadores Q-Graders.
-    - *Mitigación de Riesgos:* Encapsulado industrial *IP67* contra clima extremo e interfaz móvil centrada en escaneo QR con capacitación directa.
-  ]
-)
-
-#v(0.24em)
-
-#card(title: [#ic-coffee.users Equipo Multidisciplinario Lubanic · Centro Tecnológico Taller Luban (INATEC)], badge: [Mentora: Verónica Josefa Meza Barahona], accent: c-coffee, fill: c-coffee-light)[
-  #grid(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    gutter: 0.7em,
-    rect(width: 100%, fill: white, radius: 4pt, inset: (x: 7pt, y: 5pt), stroke: 0.6pt + c-border)[
-      #text(size: 9pt, weight: "bold", fill: c-coffee)[Herman José Rodríguez G.] \
-      #text(size: 8pt, fill: c-muted)[Téc. Sup. Mecatrónica · *Líder*]
-    ],
-    rect(width: 100%, fill: white, radius: 4pt, inset: (x: 7pt, y: 5pt), stroke: 0.6pt + c-border)[
-      #text(size: 9pt, weight: "bold", fill: c-coffee)[Pablo Alejandro Mayorga L.] \
-      #text(size: 8pt, fill: c-muted)[Téc. Sup. Automatización · *Investigador*]
-    ],
-    rect(width: 100%, fill: white, radius: 4pt, inset: (x: 7pt, y: 5pt), stroke: 0.6pt + c-border)[
-      #text(size: 9pt, weight: "bold", fill: c-coffee)[José Daniel Miranda P.] \
-      #text(size: 8pt, fill: c-muted)[Microcontroladores & Multimedia]
-    ],
-    rect(width: 100%, fill: white, radius: 4pt, inset: (x: 7pt, y: 5pt), stroke: 0.6pt + c-border)[
-      #text(size: 9pt, weight: "bold", fill: c-coffee)[Mauro Santiago Espinoza R.] \
-      #text(size: 8pt, fill: c-muted)[Téc. Sup. Manufactura · *Investigador*]
-    ]
-  )
+#speaker-note[
+  Muchas gracias por su atención. Quedamos a su disposición para preguntas y demostración en vivo de SITRACAFE.
 ]
