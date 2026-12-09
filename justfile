@@ -7,20 +7,36 @@ default:
 
 # Render Mermaid diagrams to high-res assets
 diagrams:
-    npx -y @mermaid-js/mermaid-cli -i slides/assets/infra-flow.mmd -o slides/assets/infra-flow.png -b transparent -s 3
+    npx -y @mermaid-js/mermaid-cli -i typst/assets/infra-flow.mmd -o typst/assets/infra-flow.png -b transparent -s 3
 
-# Compile slides to PDF
-compile:
+# Compile slides and/or report to PDF (target: all | slides | report)
+compile target="all":
+    #!/usr/bin/env bash
+    set -euo pipefail
     mkdir -p docs/output
-    {{typst}} compile slides/main.typ docs/output/main.pdf
+    if [[ "{{target}}" == "all" || "{{target}}" == "slides" ]]; then
+        {{typst}} compile typst/slides.typ docs/output/slides.pdf
+    fi
+    if [[ "{{target}}" == "all" || "{{target}}" == "report" ]]; then
+        {{typst}} compile typst/report.typ docs/output/report.pdf
+    fi
 
-# Watch for file changes and recompile automatically
-watch:
+# Watch for file changes and recompile automatically (target: slides | report)
+watch target="slides":
     mkdir -p docs/output
-    podman run --rm -it -v "$(pwd):/work:Z" -v "$HOME/.cache/typst:/tmp/.cache/typst:z" -w /work {{typst_image}} watch slides/main.typ docs/output/main.pdf
+    podman run --rm -it -v "$(pwd):/work:Z" -v "$HOME/.cache/typst:/tmp/.cache/typst:z" -w /work {{typst_image}} watch typst/{{target}}.typ docs/output/{{target}}.pdf
 
-# Export slides as images for visual inspection
-preview:
-    mkdir -p docs/output/preview
-    rm -f docs/output/preview/*.png
-    {{typst}} compile --format png slides/main.typ docs/output/preview/slide-{0p}.png
+# Export slides and/or report as PNGs for visual inspection (target: all | slides | report)
+preview target="all":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ "{{target}}" == "all" || "{{target}}" == "slides" ]]; then
+        mkdir -p docs/output/preview/slides
+        rm -f docs/output/preview/slides/*.png
+        {{typst}} compile --format png typst/slides.typ docs/output/preview/slides/page-{0p}.png
+    fi
+    if [[ "{{target}}" == "all" || "{{target}}" == "report" ]]; then
+        mkdir -p docs/output/preview/report
+        rm -f docs/output/preview/report/*.png
+        {{typst}} compile --format png typst/report.typ docs/output/preview/report/page-{0p}.png
+    fi

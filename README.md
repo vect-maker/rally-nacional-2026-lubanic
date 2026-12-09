@@ -1,16 +1,17 @@
 # rally-nacional-2026-lubanic
 
-## Presentation Slides
+## Typst Documents (Slides & Report)
 
-The slides are built with [Typst](https://typst.app/) and `@preview/touying:0.8.0`.
+The presentation slides ([`typst/slides.typ`](typst/slides.typ)) and technical report ([`typst/report.typ`](typst/report.typ)) are built with [Typst](https://typst.app/) via Podman (`localhost/typst-runtime:dev`), outputting to `docs/output/`.
 
 ### Commands
 
 ```bash
-just           # List all available recipes
-just compile   # Compile slides to PDF
-just watch     # Live reload / recompile on file save
-just preview   # Export slides as images for visual inspection
+just                  # List all available recipes
+just compile          # Compile both slides and report to docs/output/{slides,report}.pdf
+just compile slides   # Compile only slides (or: report)
+just watch slides     # Live reload / recompile on file save (slides | report)
+just preview          # Export PNGs to docs/output/preview/{slides,report}/page-*.png
 ```
 
 ## Documentation
