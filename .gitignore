@@ -1,5 +1,5 @@
-preview/
-typst/*.pdf
+# Compiled Typst outputs and preview images (regenerate via `just compile` / `just preview`)
+docs/output/
 
 # Reference repositories (cloned locally for pattern/stack reference)
 references/*

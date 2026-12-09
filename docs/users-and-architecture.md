@@ -56,6 +56,7 @@ flowchart LR
 
 ### 1.4. Servidor Centralizado en la Nube (SITRACAFE Cloud - Azure VM)
 * Desarrollado en **Rust con Axum**: Procesamiento asíncrono de alto rendimiento, bajo consumo de memoria y máxima seguridad de tipos.
+* **Manejo de Eventos (NATS):** Bus de mensajería ligero en Rust/NATS para desacoplar la ingesta de eventos, alertas en tiempo real y pipelines asíncronos cuando la arquitectura lo requiera.
 * Procesa los paquetes asíncronos recibidos desde los Gateways.
 * Mantiene la base de datos **PostgreSQL** (modelo híbrido relacional + `JSONB`).
 * Genera los pasaportes digitales con códigos QR dinámicos accesibles para cooperativas, evaluadores y compradores internacionales.
@@ -68,8 +69,9 @@ flowchart LR
 |---|---|---|
 | **Firmware Embebido (IoT)** | **C / C++ (ESP-IDF / Arduino)** | Extenso y maduro ecosistema de librerías para sensores industriales (electrodos de pH, MAX31865 SPI, DS18B20 OneWire, celdas de carga HX711), control determinista del hardware, optimización extrema de energía (modos *deep sleep*) y soporte oficial directo del fabricante (Espressif). |
 | **Backend & Ingesta API** | **Axum (Rust)** | Concurrencia nativa con Tokio, máxima seguridad de memoria sin *garbage collector*, latencia mínima y huella de RAM extremadamente baja (óptimo para instancias virtuales modestas en Azure y nodos colectores edge). |
+| **Manejo de Eventos** | **NATS** *(según requerimiento)* | Broker de mensajería ultraligero y de baja latencia para desacoplar eventos de telemetría, alertas preventivas y sincronización asíncrona entre servicios. |
 | **Base de Datos Central** | **PostgreSQL** | Estabilidad de nivel empresarial. Combina el modelo relacional estricto (productores, fincas, lotes, cooperativas, usuarios) con soporte nativo de **`JSONB` e indexación GIN** para curvas de telemetría semi-estructurada, eliminando la necesidad de añadir bases NoSQL como MongoDB. |
-| **Frontend Unificado** | **Vite (Multi-Entry Points)** | Un único proyecto frontend que genera múltiples puntos de entrada optimizados (`entry points`) según el rol del usuario (Portal Cooperativa, Formulario Q-Grader, Vista Pública del Pasaporte QR, Panel Institucional). Cero redundancia de código y tiempos de carga instantáneos. |
+| **Frontend Unificado** | **Vue 3 + Vite (Multi-Entry Points)** | Un único proyecto en **Vue 3** compilado con Vite que genera múltiples puntos de entrada optimizados (`entry points`) según el rol del usuario (Portal Cooperativa, Formulario Q-Grader, Vista Pública del Pasaporte QR, Panel Institucional). Cero redundancia de código y tiempos de carga instantáneos. |
 | **Cliente Nativo / Desktop** | **Tauri (Rust + Webview)** | En estaciones de acopio o terminales locales que requieran aplicación de escritorio, Tauri provee binarios ultraligeros (< 15 MB) con backend en Rust, sin la sobrecarga de consumo de RAM de Electron. |
 
 ---
@@ -129,7 +131,7 @@ flowchart TD
     end
 
     subgraph ServidorCentral ["3. Servidor Centralizado (Azure Cloud VM)"]
-        API["Backend API en Rust (Axum)\n• Ingesta Asíncrona con Tokio\n• Validación de Paquetes"]
+        API["Backend API en Rust (Axum)\n• Ingesta Asíncrona con Tokio\n• Eventos NATS (según requerimiento)"]
         BD[("PostgreSQL\n• Relacional ACID\n• JSONB para Telemetría")]
         QRService["Servicio de Pasaporte QR\n(Fichas de Trazabilidad)"]
         
@@ -138,7 +140,7 @@ flowchart TD
         API --> QRService
     end
 
-    subgraph ClientesEnNube ["4. Clientes Conectados (Frontend Unificado con Vite)"]
+    subgraph ClientesEnNube ["4. Clientes Conectados (Frontend Unificado con Vue 3 + Vite)"]
         CoopClient["Portal Web Cooperativa\n(Entry Point: /coop)"]
         QGraderClient["Portal de Catación\n(Entry Point: /catacion)"]
         GovClient["Dashboard Institucional\n(Entry Point: /conatradec)"]

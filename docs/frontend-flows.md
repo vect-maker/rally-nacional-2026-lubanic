@@ -4,16 +4,16 @@ Este documento define la estructura de navegación, pantallas y componentes de c
 
 ---
 
-## 1. Estrategia de Código Compartido y Puntos de Entrada (Multi-Entry Vite)
+## 1. Estrategia de Código Compartido y Puntos de Entrada (Vue 3 + Multi-Entry Vite)
 
-Todos los frontends de SITRACAFE conviven en un **único proyecto y base de código compartida** (Frontend Monorepo) gestionado con **Vite**. 
+Todos los frontends de SITRACAFE conviven en un **único proyecto en Vue 3 y base de código compartida** (Frontend Monorepo) gestionado con **Vite**. 
 
 A través de la configuración de múltiples puntos de entrada (`entry points` en `vite.config.ts`), se compilan diferentes clientes según la plataforma de ejecución y el usuario final:
 
 ```mermaid
 flowchart TD
-    subgraph Core ["Base de Código Compartida (Shared Codebase)"]
-        UI["Librería de Componentes UI (Botones, Tarjetas, Gráficas, Modales)"]
+    subgraph Core ["Base de Código Compartida (Vue 3 Shared Codebase)"]
+        UI["Librería de Componentes Vue 3 (Botones, Tarjetas, Gráficas, Modales)"]
         State["Tipos TypeScript & Esquemas de Datos (Lotes, Sensores, SCA)"]
         APIClient["Cliente HTTP/WebSocket Común (Axum Backend)"]
     end

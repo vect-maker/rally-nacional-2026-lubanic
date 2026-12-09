@@ -340,7 +340,7 @@ Equipo: Lubanic (Rally Nicaragua Innova 2026)
   card(title: [#ic-gold.shield 3. Blindaje IP67 y Nube], badge: [Store & Forward], accent: c-gold)[
     - *4 Nodos ESP32 DevKitC* en *gabinetes herméticos IP67* con aislamiento óptico *PC817* y bus *RS-485*.
     - *Red local 2.4 GHz (BLE / Wi-Fi AP)* 100% libre de licencias TELCOR + memoria flash en frío.
-    - *Servidor Cloud Azure VM (B2s):* Backend en *Rust (Axum)* + *PostgreSQL* y motor dinámico QR.
+    - *Servidor Cloud Azure VM (B2s):* Backend en *Rust (Axum)*, *NATS* (eventos), *PostgreSQL* y frontend *Vue 3 / Vite* con motor QR.
   ]
 )
 
@@ -456,7 +456,7 @@ Equipo: Lubanic (Rally Nicaragua Innova 2026)
         ]
       )
       #v(2pt)
-      #text(size: 8.4pt, fill: c-muted)[*Portal Administrativo (Web HTTPS / App Desktop Tauri)* · Gestión de Micro-lotes, Q-Graders y Etiquetado QR]
+      #text(size: 8.4pt, fill: c-muted)[*Portal Administrativo (Vue 3 Web HTTPS / App Desktop Tauri)* · Gestión de Micro-lotes, Q-Graders y Etiquetado QR]
       #v(4pt)
       #grid(
         columns: (1fr, 1fr, 1fr),
@@ -645,7 +645,7 @@ Equipo: Lubanic (Rally Nicaragua Innova 2026)
   ],
   card(title: [#ic-green.calendar Plan de Implementación (6 Meses) y Mitigación], badge: [Ruta Crítica], accent: c-green, fill: c-green-light)[
     - *Etapa 1 (Meses 1–2) · Hardware y Firmware C:* Ensamble de los 4 nodos ESP32, sensores físicos/químicos y programación en C.
-    - *Etapa 2 (Meses 3–4) · Cloud Azure y Motor QR:* Configuración de servidor integrado (Frontend, Backend, BD) y generador dinámico QR.
+    - *Etapa 2 (Meses 3–4) · Cloud Azure y Motor QR:* Servidor integrado (Vue 3/Vite, Axum, NATS, PostgreSQL) y generador dinámico QR.
     - *Etapa 3 (Meses 5–6) · Validación Piloto en Campo:* Despliegue y usabilidad con productores, cooperativas socias y catadores Q-Graders.
     - *Mitigación de Riesgos:* Encapsulado industrial *IP67* contra clima extremo e interfaz móvil centrada en escaneo QR con capacitación directa.
   ]
