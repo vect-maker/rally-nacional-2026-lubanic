@@ -1,3 +1,6 @@
+typst_image := "localhost/typst-runtime:dev"
+typst := "podman run --rm -v \"$(pwd):/work:Z\" -v \"$HOME/.cache/typst:/tmp/.cache/typst:z\" -w /work " + typst_image
+
 # List available recipes
 default:
     @just --list
@@ -8,14 +11,16 @@ diagrams:
 
 # Compile slides to PDF
 compile:
-    typst compile slides/main.typ slides/main.pdf
+    mkdir -p docs/output
+    {{typst}} compile slides/main.typ docs/output/main.pdf
 
 # Watch for file changes and recompile automatically
 watch:
-    typst watch slides/main.typ slides/main.pdf
+    mkdir -p docs/output
+    podman run --rm -it -v "$(pwd):/work:Z" -v "$HOME/.cache/typst:/tmp/.cache/typst:z" -w /work {{typst_image}} watch slides/main.typ docs/output/main.pdf
 
 # Export slides as images for visual inspection
 preview:
-    mkdir -p preview
-    rm -f preview/*.png
-    typst compile --format png slides/main.typ preview/slide-{0p}.png
+    mkdir -p docs/output/preview
+    rm -f docs/output/preview/*.png
+    {{typst}} compile --format png slides/main.typ docs/output/preview/slide-{0p}.png
