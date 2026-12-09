@@ -1,9 +1,12 @@
+mod references
+mod skills '.agents/skills/justfile'
+
 typst_image := "localhost/typst-runtime:dev"
 typst := "podman run --rm -v \"$(pwd):/work:Z\" -v \"$HOME/.cache/typst:/tmp/.cache/typst:z\" -w /work " + typst_image
 
 # List available recipes
 default:
-    @just --list
+    @just --list --list-submodules
 
 # Render Mermaid diagrams to high-res assets
 diagrams:
