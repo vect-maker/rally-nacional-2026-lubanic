@@ -16,6 +16,7 @@ just preview          # Export PNGs to docs/output/preview/{slides,report}/page-
 
 ## Documentation
 
+- [Desafío: Trazabilidad y comercialización del café especial](docs/desafio-trazabilidad-cafe.md)
 - [Definición de Usuarios, Expectativas y Clientes de Acceso](docs/users-and-architecture.md)
 - [Arquitectura Frontend Unificada y Flujos de Navegación](docs/frontend-flows.md)
 - [Nota Técnica y Regulatoria: Justificación del Descarte de LoRa](docs/nota-regulatoria-lora.md)
