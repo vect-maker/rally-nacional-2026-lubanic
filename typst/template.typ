@@ -1,27 +1,29 @@
-// Greenhouse Theme — Victorian Botanical Greenhouse with Iron-Frame Glass Architecture
-// You are INSIDE the Palm House at Kew Gardens on a sunny morning.
-// Iron arches overhead. Glass panes catch the light. Verdant ferns unfurl.
-// Everything is structured (iron engineering) yet organic (living plants).
+// SITRACAFE Presentation Theme — Warm Botanical-Archival & Espresso Roast
+// Aligned with DESIGN.md: Espresso Roast (#261302), Parchment Cream (#FEF8F4),
+// Burnished Crema Gold (#C58729), and Botanical Canopy (#326942).
 // Touying 0.7.4 compatible.
 
 #import "@preview/touying:0.7.4": *
 
 
-// ═══ Color Palette ═══
+// ═══ Color Palette (from DESIGN.md) ═══
 
 #let palette = (
-  primary: rgb("#2D6A4F"),       // deep fern
-  dark: rgb("#1B3A2E"),          // forest dark
-  accent: rgb("#E07A3A"),        // terracotta pot
-  bg: rgb("#F8FAF7"),            // greenhouse light (green-tinted white)
-  card: rgb("#EFF5ED"),          // leaf-tinted
-  text-dark: rgb("#1B3A2E"),     // dark text
-  text-body: rgb("#3A5A4A"),     // body text
-  text-light: rgb("#7A9A8A"),    // muted text
-  border: rgb("#C8DCC4"),        // soft green border
-  iron: rgb("#4A5C56"),          // iron frame grey-green
-  glass: rgb("#E8F2E8"),         // glass pane tint
-  bloom: rgb("#D4577A"),         // flower bloom
+  primary: rgb("#326942"),       // botanical-canopy
+  dark: rgb("#261302"),          // espresso-roast
+  accent: rgb("#C58729"),        // burnished-crema-gold
+  bg: rgb("#FEF8F4"),            // parchment-cream
+  card: rgb("#F8F3EF"),          // parchment-low
+  text-dark: rgb("#1D1B19"),     // espresso-ink
+  text-body: rgb("#4F453D"),     // warm-umber
+  text-light: rgb("#81756C"),    // outline-clay
+  border: rgb("#D3C4BA"),        // outline-sand
+  iron: rgb("#3E2712"),          // espresso-container
+  glass: rgb("#F2EDE9"),         // parchment-mid
+  bloom: rgb("#BA1A1A"),         // crimson-alert (coffee cherry)
+  mint: rgb("#B2EEBC"),          // botanical-mint
+  deep: rgb("#18512C"),          // botanical-deep
+  crema: rgb("#E6BFA1"),         // crema-warm
 )
 
 // ═══ SVG Definitions (ARCHITECTURAL + ORGANIC) ═══
@@ -221,23 +223,15 @@
 // The leaf vein pattern is the living structure behind everything.
 
 #let _greenhouse-atmosphere() = {
-  // Layer 1: Leaf vein network covering entire background at very low opacity
-  place(top + left,
-    box(width: 100%, height: 100%,
-      image(bytes(_leaf-vein-svg.replace("currentColor", palette.primary.transparentize(30%).to-hex())), width: 100%, height: 100%, fit: "cover")))
-  // Layer 2: Iron arch at top — looking up through the greenhouse roof
-  place(top + center, dy: -20pt,
-    box(width: 85%,
-      image(bytes(_iron-arch-svg.replace("currentColor", palette.iron.transparentize(88%).to-hex())), width: 100%)))
-  // Layer 3: Subtle botanical corner in bottom-right
-  place(bottom + right, dx: -8pt, dy: -4pt,
-    botanical-corner(size: 38pt, color: palette.primary.transparentize(88%)))
+  // Warm subtle corner contour accent in bottom-right
+  place(bottom + right, dx: -10pt, dy: -6pt,
+    botanical-corner(size: 40pt, color: palette.accent.transparentize(78%)))
 }
 
 
 // ═══ 1. Slide Functions ═══
 
-/// Standard content slide — greenhouse atmosphere, iron bar header, botanical footer
+/// Standard content slide — warm parchment, espresso header bar, editorial serif title, slide counter
 #let slide(title: auto, align: auto, ..args) = touying-slide-wrapper(self => {
   if title != auto {
     self.store.title = title
@@ -247,27 +241,32 @@
   }
   let header(self) = {
     set std.align(top)
-    // Thin iron bar at very top (the iron frame rail)
-    block(width: 100%, height: 2.5pt, fill: palette.iron.transparentize(20%))
+    // Dual espresso + crema gold top bar
+    grid(columns: (1fr, 72pt),
+      block(width: 100%, height: 4pt, fill: palette.dark),
+      block(width: 100%, height: 4pt, fill: palette.accent),
+    )
     // Title area
-    show: components.cell.with(inset: (x: 2em, top: 0.5em, bottom: 0.1em))
+    show: components.cell.with(inset: (x: 2.2em, top: 0.65em, bottom: 0.1em))
     set std.align(horizon + left)
     stack(
-      spacing: .8em,
+      spacing: 0.45em,
       {
-        set text(fill: palette.dark, size: 1.35em, weight: "bold")
+        set text(font: ("Libertinus Serif", "Liberation Serif"), fill: palette.dark, size: 1.42em, weight: "bold")
         if self.store.title != none {
           utils.call-or-display(self, self.store.title)
         } else {
           utils.display-current-heading(level: 2)
         }
       },
-      // Organic green accent — like a small vine
-      block(width: 55pt, height: 2.5pt, fill: palette.primary, radius: 1.25pt),
+      // Dual accent bar: crema gold + botanical canopy
+      stack(dir: ltr, spacing: 6pt,
+        block(width: 44pt, height: 3pt, fill: palette.accent, radius: 1.5pt),
+        block(width: 18pt, height: 3pt, fill: palette.primary, radius: 1.5pt),
+      ),
     )
   }
   let setting(body) = {
-    // THE WORLD: greenhouse atmosphere on every content slide
     _greenhouse-atmosphere()
     show: std.align.with(self.store.align)
     body
@@ -282,75 +281,99 @@
   touying-slide(self: self, setting: setting, ..args)
 })
 
-/// Title slide — full greenhouse entrance: iron arch frame, glass panes, botanical corners, dewdrops
-#let title-slide(..args) = touying-slide-wrapper(self => {
+/// Title slide — bold Espresso Roast dark hero + Crema Gold accents + Parchment team card
+#let title-slide(team: none, mentor: none, challenge: none, ..args) = touying-slide-wrapper(self => {
   let info = self.info + args.named()
   let body = {
-    // Warm greenhouse light gradient
+    // Rich Espresso Roast gradient background
     place(top + left, block(
       width: 100%, height: 100%,
-      fill: gradient.linear(palette.bg, palette.glass, palette.bg, angle: 150deg),
+      fill: gradient.linear(palette.dark, palette.iron, palette.dark.lighten(6%), angle: 135deg),
     ))
-    // Full-page leaf vein at very subtle opacity (the living structure)
-    place(top + left,
-      box(width: 100%, height: 100%,
-        image(bytes(_leaf-vein-svg.replace("currentColor", palette.primary.transparentize(50%).to-hex())), width: 100%, height: 100%, fit: "cover")))
-    // Grand iron arch — the entrance to the greenhouse
-    place(top + center, dy: 5pt,
-      iron-arch(size: 320pt, color: palette.iron.transparentize(60%)))
-    // Botanical corners (top-left and bottom-right) — fern fronds
-    place(top + left, dx: 15pt, dy: 15pt,
-      botanical-corner(size: 60pt, color: palette.primary.transparentize(45%)))
-    place(bottom + right, dx: -15pt, dy: -15pt,
-      rotate(180deg, botanical-corner(size: 60pt, color: palette.primary.transparentize(45%))))
-    // Dewdrops on glass — scattered across top area
-    place(top + right, dx: -30pt, dy: 25pt,
-      dewdrops(size: 140pt, color: palette.primary.transparentize(20%)))
-    // Glass pane vertical lines (like the iron mullions of the greenhouse)
-    place(left, dx: 40pt, block(width: 0.8pt, height: 100%, fill: palette.iron.transparentize(85%)))
-    place(right, dx: -40pt, block(width: 0.8pt, height: 100%, fill: palette.iron.transparentize(85%)))
-    // Iron lattice strip at bottom
-    place(bottom, dy: -50pt,
-      box(width: 60%, iron-lattice(color: palette.iron.transparentize(70%))))
-    // Center content card — like a botanical specimen label on a stand
+    // Subtle warm golden glow in top-left corner & botanical contour in bottom-right
+    place(top + left, dx: 18pt, dy: 18pt,
+      botanical-corner(size: 65pt, color: palette.accent.transparentize(65%)))
+    place(bottom + right, dx: -18pt, dy: -18pt,
+      rotate(180deg, botanical-corner(size: 65pt, color: palette.accent.transparentize(65%))))
+    // Top crema gold accent bar
+    place(top + left, block(width: 100%, height: 5pt, fill: palette.accent))
+
+    // Main two-column hero + team layout
     set std.align(center + horizon)
-    block(
-      width: 62%,
-      fill: white.transparentize(5%),
-      stroke: (
-        top: 3.5pt + palette.primary,
-        rest: 0.6pt + palette.border,
-      ),
-      radius: (bottom: 5pt),
-      inset: (x: 2.5em, y: 2em),
-    )[
-      #set std.align(center)
-      // Title
-      #text(size: 2.2em, weight: "bold", fill: palette.dark, info.title)
-      #v(0.3em)
-      // Subtitle
-      #if info.subtitle != none {
-        text(size: 0.9em, fill: palette.text-body, info.subtitle)
-        v(0.4em)
-      }
-      // Iron lattice mini divider
-      #std.align(center, iron-lattice(width: 120pt, color: palette.iron.transparentize(40%)))
-      #v(0.4em)
-      // Author
-      #if info.author != none {
-        text(size: 1em, weight: "bold", fill: palette.dark, info.author)
-        v(0.2em)
-      }
-      // Institution
-      #if info.institution != none {
-        text(size: 0.8em, fill: palette.text-body, info.institution)
-        v(0.15em)
-      }
-      // Date
-      #if info.date != none {
-        v(0.15em)
-        text(size: 0.75em, fill: palette.text-light)[#utils.display-info-date(self)]
-      }
+    block(width: 88%)[
+      #grid(
+        columns: if team != none { (1.22fr, 1fr) } else { (1fr,) },
+        column-gutter: 28pt,
+        align: left + horizon,
+        // Left: High-contrast Espresso Hero
+        block(width: 100%, inset: (y: 0.5em))[
+          #set std.align(left)
+          #if info.institution != none {
+            box(
+              fill: palette.accent.transparentize(82%),
+              stroke: 0.8pt + palette.accent.transparentize(35%),
+              radius: 4pt,
+              inset: (x: 10pt, y: 4pt),
+            )[
+              #text(size: 0.72em, weight: "bold", fill: palette.crema, info.institution)
+            ]
+            v(0.65em)
+          }
+          #text(font: ("Libertinus Serif", "Liberation Serif"), size: 3.1em, weight: "bold", fill: palette.bg, tracking: -0.5pt, info.title)
+          #v(0.2em)
+          #stack(dir: ltr, spacing: 6pt,
+            block(width: 64pt, height: 3.5pt, fill: palette.accent, radius: 2pt),
+            block(width: 24pt, height: 3.5pt, fill: palette.mint, radius: 2pt),
+          )
+          #v(0.55em)
+          #if info.subtitle != none {
+            text(size: 0.95em, fill: palette.crema, info.subtitle)
+            v(0.85em)
+          }
+          #if challenge != none {
+            block(
+              width: 100%,
+              fill: white.transparentize(92%),
+              stroke: (left: 3pt + palette.accent),
+              inset: (x: 1em, y: 0.7em),
+              radius: (right: 4pt),
+            )[
+              #show strong: set text(fill: palette.crema)
+              #set text(size: 0.76em, fill: palette.bg)
+              #challenge
+            ]
+          }
+          #if info.date != none {
+            v(0.7em)
+            text(font: ("JetBrainsMono NF", "DejaVu Sans Mono"), size: 0.68em, fill: palette.crema.transparentize(30%))[#utils.display-info-date(self)]
+          }
+        ],
+        // Right: Warm Parchment Team Card
+        if team != none {
+          block(
+            width: 100%,
+            fill: palette.bg,
+            stroke: (
+              top: 4pt + palette.accent,
+              rest: 0.8pt + palette.border,
+            ),
+            radius: 6pt,
+            inset: (x: 1.6em, y: 1.5em),
+          )[
+            #set std.align(left)
+            #text(font: ("Libertinus Serif", "Liberation Serif"), size: 1.15em, weight: "bold", fill: palette.dark)[#if info.author != none { info.author } else { [Equipo] }]
+            #v(0.45em)
+            #set text(size: 0.78em, fill: palette.text-body)
+            #team
+            #if mentor != none {
+              v(0.55em)
+              block(width: 100%, height: 0.8pt, fill: palette.border)
+              v(0.45em)
+              text(size: 0.78em, fill: palette.primary.darken(10%))[#mentor]
+            }
+          ]
+        },
+      )
     ]
   }
   self = utils.merge-dicts(
@@ -465,13 +488,9 @@
       width: 100%, height: 100%,
       fill: gradient.linear(palette.bg, palette.glass, palette.bg, angle: 150deg),
     ))
-    // Leaf vein background (matching title)
-    place(top + left,
-      box(width: 100%, height: 100%,
-        image(bytes(_leaf-vein-svg.replace("currentColor", palette.primary.transparentize(50%).to-hex())), width: 100%, height: 100%, fit: "cover")))
-    // Iron arch above (matching title — bookend element)
+    // Iron arch above (matching title — subtle bookend element)
     place(top + center, dy: 10pt,
-      iron-arch(size: 280pt, color: palette.iron.transparentize(65%)))
+      iron-arch(size: 280pt, color: palette.iron.transparentize(82%)))
     // Botanical corners (matching title — bookend element)
     place(top + left, dx: 15pt, dy: 15pt,
       botanical-corner(size: 55pt, color: palette.primary.transparentize(50%)))
@@ -507,24 +526,26 @@
 
 // ═══ 2. Reusable Components ═══
 
-/// Pane card — Glass pane style with thin iron-grey border and botanical corner SVG in top-right
+/// Pane card — Warm archival card with bold top accent, crisp border, and subtle elevation
 #let pane-card(title, body, accent: palette.primary) = {
   block(
     width: 100%,
     fill: white,
-    stroke: (top: 2pt + accent, left: 0.5pt + palette.iron.transparentize(60%), right: 0.5pt + palette.iron.transparentize(60%), bottom: 0.5pt + palette.iron.transparentize(60%)),
-    inset: (x: 1em, y: 0.8em),
-    radius: (bottom: 3pt),
+    stroke: (
+      top: 3.5pt + accent,
+      left: 0.7pt + palette.border,
+      right: 1.2pt + palette.border,
+      bottom: 1.8pt + palette.border,
+    ),
+    inset: (x: 1.15em, y: 0.9em),
+    radius: 6pt,
   )[
-    // Tiny botanical corner in top-right
-    #place(top + right, dx: 2pt, dy: -2pt,
-      botanical-corner(size: 22pt, color: accent.transparentize(70%)))
-    #stack(spacing: .8em,
-      text(weight: "bold", fill: accent, size: 0.92em, title),
+    #stack(spacing: 0.7em,
+      text(font: ("Libertinus Serif", "Liberation Serif"), weight: "bold", fill: accent.darken(10%), size: 0.98em, title),
       [
-      #set text(fill: palette.text-body, size: 0.82em)
-      #body
-      #lazy-v(1fr)
+        #set text(fill: palette.text-body, size: 0.82em)
+        #body
+        #lazy-v(1fr)
       ],
     )
   ]
@@ -555,73 +576,55 @@
   ]
 }
 
-/// Specimen quote — Styled like a botanical specimen label: small caps title, italic text, iron border below
+/// Specimen quote — Editorial coffee-roastery quote with Crema Gold accent bar and serif italic
 #let specimen-quote(body, attribution: none) = {
-  block(width: 100%,
-    stack(spacing: 0pt,
-      // Top line (like specimen label border)
-      block(width: 100%, height: 0.8pt, fill: palette.iron.transparentize(50%)),
-      v(2pt),
-      // Content area with opaque fill for readability
-      block(
-        width: 100%,
-        fill: white,
-        inset: (x: 1.5em, y: 1em),
-      )[
-        #set text(fill: palette.text-dark, size: 0.9em, style: "italic")
-        #body
-        #if attribution != none {
-          v(6pt)
-          set text(size: 0.78em, style: "normal", fill: palette.accent, weight: "bold")
-          text(tracking: 0.5pt, upper(attribution))
-        }
-      ],
-      // Bottom border (iron rule)
-      block(width: 100%, height: 0.8pt, fill: palette.iron.transparentize(50%)),
-    )
-  )
+  block(
+    width: 100%,
+    fill: palette.card,
+    stroke: (left: 4pt + palette.accent, rest: 0.6pt + palette.border),
+    radius: 6pt,
+    inset: (x: 1.3em, y: 1em),
+  )[
+    #set text(font: ("Libertinus Serif", "Liberation Serif"), fill: palette.dark, size: 0.96em, style: "italic")
+    #body
+    #if attribution != none {
+      v(6pt)
+      set text(font: ("JetBrainsMono NF", "DejaVu Sans Mono"), size: 0.68em, style: "normal", fill: palette.accent.darken(12%), weight: "bold")
+      upper(attribution)
+    }
+  ]
 }
 
-/// Propagation box — Segmented top like a seed tray (multiple thin sections)
+/// Propagation box — Expressive warm callout with thick left accent bar
 #let propagation-box(title, body, accent: palette.primary, compact: false) = {
   block(
     width: 100%,
-    fill: white,
-    stroke: (rest: 0.5pt + accent.lighten(50%)),
-    inset: 0pt,
-    radius: 3pt,
-    clip: true,
+    fill: accent.lighten(93%),
+    stroke: (left: 4.5pt + accent, rest: 0.6pt + accent.lighten(55%)),
+    radius: 6pt,
+    inset: (x: 1.15em, y: if compact { 0.6em } else { 0.85em }),
   )[
-    #stack(spacing: 0pt,
-      // Segmented top strip (seed tray dividers)
-      grid(columns: (1fr,) * 7, column-gutter: 2pt,
-        ..range(7).map(_ => block(height: 3.5pt, fill: accent.transparentize(30%), width: 100%))
-      ),
-      // Content area with opaque background
-      block(width: 100%, fill: accent.lighten(93%), inset: (x: 1em, y: if compact { 0.55em } else { 0.8em }))[
-        #stack(
-          spacing: .8em,
-          text(weight: "bold", fill: accent.darken(10%), size: 0.92em, title),
-          {
-            set text(fill: palette.text-body, size: 0.82em)
-            body
-          },
-          lazy-v(1fr),
-        )
-      ],
+    #stack(
+      spacing: 0.6em,
+      text(font: ("Libertinus Serif", "Liberation Serif"), weight: "bold", fill: accent.darken(15%), size: 0.96em, title),
+      {
+        set text(fill: palette.text-body, size: 0.82em)
+        body
+      },
+      lazy-v(1fr),
     )
   ]
 }
 
-/// Seed tag — Small circular tag on a "stick" like a plant marker
+/// Seed tag — Botanical mint status pill (DESIGN.md badge-status)
 #let seed-tag(label, accent: palette.primary) = {
   box(
-    fill: accent.lighten(88%),
-    stroke: 0.8pt + accent.lighten(30%),
-    inset: (x: 8pt, y: 4pt),
-    radius: 10pt,
+    fill: palette.mint,
+    stroke: 0.8pt + palette.primary.transparentize(40%),
+    inset: (x: 11pt, y: 5pt),
+    radius: 999pt,
   )[
-    #set text(fill: accent.darken(10%), size: 0.75em, weight: "bold")
+    #set text(font: ("JetBrainsMono NF", "DejaVu Sans Mono"), fill: palette.deep, size: 0.72em, weight: "bold")
     #label
   ]
 }
@@ -633,48 +636,45 @@
   v(0.5em)
 }
 
-/// Conservatory highlight — Content framed by iron arch SVG OVER the content
-#let conservatory-highlight(title, body, accent: palette.primary) = {
+/// Conservatory highlight — High-contrast Espresso Roast hero card with Crema Gold accent
+#let conservatory-highlight(title, body, accent: palette.accent) = {
   block(
     width: 100%,
-    fill: white,
-    stroke: 0.5pt + palette.border,
-    inset: (x: 1.2em, top: 1.8em, bottom: 1em),
-    radius: (top: 10pt, bottom: 3pt),
+    fill: palette.dark,
+    stroke: (
+      top: 4pt + palette.accent,
+      rest: 0.8pt + palette.iron,
+    ),
+    inset: (x: 1.25em, y: 1em),
+    radius: 6pt,
   )[
-    // Iron arch placed OVER the content as a frame
-    #place(top + center, dy: -1.2em,
-      iron-arch(size: 100%, color: accent.transparentize(80%)))
-    // Title with accent
-    #stack(spacing: .8em,
-      text(weight: "bold", fill: accent, size: 0.92em, title),
+    #stack(spacing: 0.7em,
+      text(font: ("Libertinus Serif", "Liberation Serif"), weight: "bold", fill: palette.crema, size: 1.02em, title),
       [
-      #set text(fill: palette.text-body, size: 0.82em)
-      #body
-      #lazy-v(1fr)
+        #show strong: set text(fill: palette.crema)
+        #set text(fill: palette.bg, size: 0.82em)
+        #body
+        #lazy-v(1fr)
       ],
     )
   ]
 }
 
-/// Fern card — Card with botanical corner SVG and subtle glass-green background
+/// Fern card — Warm botanical-tinted card with crisp left bar
 #let fern-card(title, body, accent: palette.primary) = {
   block(
     width: 100%,
-    fill: rgb("#F4F9F3"),
-    stroke: (left: 2.5pt + accent, rest: 0.5pt + palette.border),
-    inset: (x: 1.2em, y: 0.9em),
-    radius: (right: 3pt),
+    fill: palette.card,
+    stroke: (left: 4pt + accent, rest: 0.6pt + palette.border),
+    inset: (x: 1.15em, y: 0.85em),
+    radius: 6pt,
   )[
-    // Botanical corner in background
-    #place(bottom + right, dx: 4pt, dy: 4pt,
-      rotate(180deg, botanical-corner(size: 35pt, color: accent.transparentize(80%))))
-    #stack(spacing: .8em,
-      text(weight: "bold", fill: accent.darken(5%), size: 0.92em, title),
+    #stack(spacing: 0.55em,
+      text(font: ("Libertinus Serif", "Liberation Serif"), weight: "bold", fill: accent.darken(10%), size: 0.95em, title),
       [
-      #set text(fill: palette.text-body, size: 0.82em)
-      #body
-      #lazy-v(1fr)
+        #set text(fill: palette.text-body, size: 0.82em)
+        #body
+        #lazy-v(1fr)
       ],
     )
   ]

@@ -11,104 +11,100 @@
   config-common(breakable: false),
   config-info(
     title: [SITRACAFE],
-    subtitle: [Sistema Inteligente de Trazabilidad de Café Especial — IoT Offline-First para calidad SCA y cumplimiento EUDR],
+    subtitle: [Sistema Inteligente de Trazabilidad de Café Especial — IoT Offline-First para calidad en taza y origen verificable],
     author: [Equipo Lubanic],
-    institution: [Centro Tecnológico Taller Luban (INATEC) · Rally Nicaragua Innova 2026],
+    institution: none,
     date: datetime(year: 2026, month: 12, day: 8),
   ),
 )
 
-#set text(font: "Liberation Sans", size: 16pt)
-#show raw: set text(font: ("DejaVu Sans Mono", "Liberation Mono"))
+#set text(font: ("Adwaita Sans", "Liberation Sans"), size: 16pt)
+#show raw: set text(font: ("JetBrainsMono NF", "DejaVu Sans Mono"))
 
 // ═══════════════════════════════════════════
-// SLIDE 1: PORTADA
+// SLIDE 1: PORTADA + EQUIPO
 // ═══════════════════════════════════════════
-#title-slide()
+#title-slide(
+  challenge: [
+    *Desafío:* Trazabilidad y comercialización del café especial \
+    *Categoría:* Innovación de Procesos u Organizacional
+  ],
+  team: [
+    - *Herman José Rodríguez González*
+    - *Pablo Alejandro Mayorga López*
+    - *José Daniel Miranda Pérez*
+    - *Mauro Santiago Espinoza Rodríguez*
+  ],
+  mentor: [*Tutoría:* Verónica Josefa Meza Barahona],
+)
 
 #speaker-note[
-  Bienvenidos al proyecto SITRACAFE del equipo Lubanic, del Centro Tecnológico Taller Luban de INATEC. Presentamos un sistema inteligente de trazabilidad para café especial diseñado para operar sin internet en el campo nicaragüense, transformando la telemetría poscosecha en evidencia verificable de calidad y cumplimiento internacional.
+  Bienvenidos al proyecto SITRACAFE del equipo Lubanic. Presentamos un sistema inteligente de trazabilidad para café especial diseñado para operar sin internet en el campo nicaragüense, transformando el cuidado en poscosecha en evidencia verificable de calidad y origen.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 2: SECCIÓN 1 — EL PROBLEMA
+// SLIDE 2: EL PROBLEMA (CUALITATIVO)
 // ═══════════════════════════════════════════
-= El Problema: Valor Oculto en la Poscosecha
+== Sin historia ni evidencia, el café especial pierde su identidad
 
-#speaker-note[
-  Comencemos analizando por qué pequeños productores y cooperativas pierden valor comercial incluso cuando cosechan café de alta genética.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 3: DATOS Y BRECHA TÉCNICA
-// ═══════════════════════════════════════════
-== Sin datos auditables, el café especial se castiga como genérico
-
-#cols(columns: (1fr, 1.05fr), gutter: 18pt)[
+#cols(columns: (1.05fr, 1fr), gutter: 18pt)[
   #stack(spacing: 0.8em,
-    growth-stat([Récord Taza de Excelencia 2026], [US\$ 140/lb], trend: [US\$ 14,000/qq · Compradores de 19 países], accent: palette.primary),
-    pane-card([¿Qué exige el mercado especializado?], [
-      - *Origen trazable:* Finca, altura, variedad y polígono EUDR.
-      - *Proceso medible:* Curvas de fermentación y secado.
-      - *Respaldo técnico:* Puntaje oficial SCA (≥ 80 pts).
+    specimen-quote([
+      El comprador de especialidad no solo busca un buen grano: busca la historia verificable y el cuidado detrás de cada taza.
+    ], attribution: [Mercado Internacional de Café Especial]),
+    pane-card([¿Qué valora el mercado especializado?], [
+      - *Identidad y origen:* Quién cultivó el lote, en qué territorio y bajo qué prácticas sostenibles.
+      - *Cuidado artesanal:* Cómo se protegió el carácter sensorial durante la fermentación y el secado.
+      - *Confianza independiente:* Respaldo claro que honra la calidad real en taza.
     ], accent: palette.dark),
   )
 ][
-  #bloom-box([La Brecha en Beneficios Locales], [
-    - *Registros en papel:* Bitácoras manuales fragmentadas e imposibles de auditar.
-    - *Poscosecha a ciegas:* Sin control de pH (4.2–4.5) ni temperatura de secado (< 40 °C).
-    - *Pérdida de valor:* Sin evidencia técnica, micro-lotes finos se pagan como café genérico.
+  #bloom-box([La realidad en beneficios locales], [
+    - *Memoria frágil en papel:* Bitácoras manuales fragmentadas que no logran transmitir el esfuerzo del productor.
+    - *Decisiones a ciegas:* Cambios sutiles en fermentación o secado que apagan los aromas antes de detectarse.
+    - *Talento invisibilizado:* Micro-lotes excepcionales terminan mezclados como café genérico, sin diferenciación ni orgullo de origen.
   ])
 ]
 
 #speaker-note[
-  En el mercado de especialidad, Nicaragua alcanzó un récord de 140 dólares por libra en la Taza de Excelencia 2026. Sin embargo, los compradores pagan por evidencia científica: mantener el pH entre 4.2 y 4.5, no exceder los 40 grados Celsius en el secado y demostrar cumplimiento EUDR libre de deforestación. Hoy, la falta de instrumentación obliga a muchos productores a vender excelente genética como café genérico.
+  Nicaragua produce cafés de talla mundial. Sin embargo, en el beneficio local la historia del grano suele perderse en libretas de papel o decisiones tomadas a ciegas. Sin una forma clara y confiable de mostrar cómo se cuidó cada etapa, el talento del caficultor queda invisible y su micro-lote termina tratándose como café genérico.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 4: COMPARATIVA COMPETITIVA
+// SLIDE 3: COMPARATIVA COMPETITIVA
 // ═══════════════════════════════════════════
 == SITRACAFE frente a la bitácora en papel y el software extranjero
 
 #cols(columns: (1fr, 1fr, 1.15fr), gutter: 14pt,
   pane-card([Papel Manual], [
-    - *Captura:* Subjetiva y lenta
-    - *Conectividad:* No aplica
-    - *Costo:* Pérdida de margen
-    - *Soberanía:* Datos dispersos
-    - *Calidad SCA:* Sin respaldo
+    - *Registro:* Frágil y subjetivo
+    - *Acceso en campo:* Sin respaldo digital
+    - *Soberanía:* Memoria dispersa
+    - *Confianza:* Difícil de verificar
+    - *Diferenciación:* El lote se diluye
   ], accent: palette.iron),
   pane-card([Software Extranjero], [
-    - *Captura:* Manual o parcial
-    - *Conectividad:* Exige Internet 24/7
-    - *Costo:* Licencias USD altas
-    - *Soberanía:* Nube foránea
-    - *Calidad SCA:* Solo bitácora
+    - *Registro:* Carga manual pesada
+    - *Acceso en campo:* Exige internet continuo
+    - *Soberanía:* Datos en nube ajena
+    - *Adopción:* Costoso y complejo
+    - *Enfoque:* Genérico, lejano al patio
   ], accent: palette.accent),
   conservatory-highlight([SITRACAFE (Lubanic)], [
-    - *Captura:* Automatizada IoT IP67
-    - *Conectividad:* Offline-First real
-    - *Costo:* C\$ 26,430 MVP accesible
+    - *Registro:* Continuo y sin fricción
+    - *Acceso en campo:* Offline-First real
     - *Soberanía:* 100% del productor
-    - *Calidad SCA:* Modelo físico-químico
+    - *Adopción:* Apropiado y accesible
+    - *Enfoque:* Convierte el cuidado en valor
   ], accent: palette.primary),
 )
 
 #speaker-note[
-  Al comparar nuestras alternativas, el papel manual no resiste auditorías y las plataformas extranjeras como Cropster exigen conectividad constante y licencias costosas en dólares. SITRACAFE combina instrumentación industrial IP67, operación offline-first, soberanía de datos para la cooperativa y un modelo que relaciona telemetría física-química con la calidad organoléptica SCA.
+  Al comparar las alternativas disponibles, el papel manual es frágil y no transmite confianza al comprador, mientras que las plataformas extranjeras exigen conectividad permanente, licencias costosas y flujos ajenos al campo nicaragüense. SITRACAFE nace desde la realidad rural: acompaña el oficio sin internet, respeta la soberanía de los datos y traduce el cuidado del proceso en diferenciación comercial.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 5: SECCIÓN 2 — INGENIERÍA IOT
-// ═══════════════════════════════════════════
-= Ingeniería IoT & Red Offline-First
-
-#speaker-note[
-  Ahora veamos cómo funciona la arquitectura de hardware y comunicaciones que hace posible esta trazabilidad en condiciones reales de montaña.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 6: CADENA DE VALOR
+// SLIDE 4: CADENA DE VALOR
 // ═══════════════════════════════════════════
 == Cadena de valor trazable de la finca al tostador global
 
@@ -117,132 +113,125 @@
 ]
 
 #cols(columns: (1fr, 1fr, 1fr), gutter: 14pt,
-  pane-card([1. Instrumentación IP67], [
-    Sondas industriales en finca, fermentación, secado y bodega resistente a humedad extrema.
+  pane-card([1. Cuidado en Origen], [
+    Acompañamiento continuo en finca, fermentación, secado y bodega sin interrumpir el oficio tradicional.
   ], accent: palette.primary),
-  pane-card([2. Red Offline-First], [
-    Captura local sin internet mediante protocolo *Store & Forward* en Colector y Gateway.
+  pane-card([2. Continuidad Offline-First], [
+    Resguardo local seguro en montaña mediante *Store & Forward*, sin exigir internet ni tareas técnicas al productor.
   ], accent: palette.dark),
-  pane-card([3. Defensa del Precio], [
-    Respaldo auditable de proceso, polígono EUDR y catación externa Q-Grader vía QR.
+  pane-card([3. Confianza y Diferenciación], [
+    Historia verificable del proceso, origen en finca y catación externa Q-Grader compartida vía QR.
   ], accent: palette.accent),
 )
 
 #speaker-note[
-  SITRACAFE acompaña el grano desde la finca hasta la exportación. Primero capturamos variables críticas con nodos protegidos IP67; luego resguardamos los datos localmente mediante Store and Forward sin depender de internet continuo; y finalmente traducimos esas curvas en un pasaporte digital que defiende el precio prémium ante tostadores internacionales.
+  SITRACAFE acompaña el grano desde la finca hasta el tostador. Primero protege cada etapa crítica sin alterar las rutinas del beneficio; luego resguarda la información en campo mediante Store and Forward sin depender de internet; y finalmente convierte ese cuidado en un pasaporte digital que genera confianza ante compradores internacionales.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 7: ARQUITECTURA HARDWARE + EDGE
+// SLIDE 5: ARQUITECTURA DESACOPLADA
 // ═══════════════════════════════════════════
-== Arquitectura desacoplada: 4 nodos ESP32 IP67 + Store & Forward
+== Arquitectura desacoplada: captura en campo sin carga técnica
 
 #align(center)[
   #image("assets/infra-flow.svg", width: 100%, fit: "contain")
 ]
 
 #cols(columns: (1fr, 1fr), gutter: 16pt,
-  pane-card([4 Nodos de Sensores (ESP32 DevKitC)], [
-    - *Finca:* BME280 (clima), humedad de suelo y sonda pH terreno.
-    - *Fermentación:* Electrodo pH líquido industrial + DS18B20.
-    - *Secado:* Sonda PT100, termopar K, SHT31 y celda de carga 50 kg.
-    - *Bodega:* Monitoreo ambiental DHT22 y bus RS-485.
+  pane-card([Sensores pensados para el beneficio real], [
+    - *Finca:* Clima y humedad del suelo que definen el carácter del terroir.
+    - *Fermentación:* Evolución de acidez y temperatura para preservar notas limpias.
+    - *Secado:* Estabilidad térmica y avance del grano sin dañar sus aromas.
+    - *Bodega:* Resguardo ambiental para conservar la calidad hasta exportar.
   ], accent: palette.primary),
-  pane-card([Desacoplamiento Edge-to-Cloud], [
-    - *Cero carga para el productor:* El teléfono nunca sube datos a la nube.
-    - *Colector Local:* Persiste las lecturas en memoria no volátil.
-    - *Gateway de Enlace:* Sincroniza de forma asíncrona con el servidor (Vue 3, Axum, NATS, PostgreSQL) al detectar señal.
+  pane-card([Simplicidad para el productor], [
+    - *Cero carga operativa:* El teléfono solo observa; nunca asume subidas a la nube.
+    - *Colector Local:* Resguarda cada lectura de forma segura en el beneficio.
+    - *Gateway de Enlace:* Sincroniza en segundo plano al recuperar señal, sin intervención humana.
   ], accent: palette.dark),
 )
 
 #speaker-note[
-  Nuestra arquitectura desacopla la captura en campo de la sincronización en la nube. Cuatro nodos ESP32 con encapsulado IP67 miden clima, pH, temperatura de masa, peso y humedad. Todo se almacena en el Colector Local y el Gateway lo envía de forma asíncrona cuando hay enlace WAN, liberando al caficultor de cualquier tarea técnica de subida.
+  Nuestra arquitectura separa el trabajo de campo de la sincronización en la nube. Cuatro puntos de monitoreo protegidos contra humedad acompañan la finca, la fermentación, el secado y la bodega. Todo queda guardado localmente y el Gateway lo sincroniza en segundo plano cuando hay conexión, liberando al caficultor de cualquier complicación técnica.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 8: PROPUESTA DE CONECTIVIDAD LOCAL
+// SLIDE 6: CONECTIVIDAD RURAL LOCAL
 // ═══════════════════════════════════════════
-== Conectividad Rural Local (BLE + Wi-Fi 2.4 GHz)
+== Conectividad Rural Local: autonomía en la montaña
 
 #cols(columns: (1fr, 1fr, 1fr), gutter: 14pt,
-  pane-card([Red Local Sin Torres], [
-    Comunicación directa en 2.4 GHz dentro de la finca, sin torres repetidoras ni infraestructura compleja en montaña.
+  pane-card([Autonomía en Finca], [
+    Comunicación directa dentro del beneficio, sin depender de torres repetidoras ni infraestructura compleja en montaña.
   ], accent: palette.primary),
-  pane-card([Microchip ESP32 Integrado], [
-    BLE y Wi-Fi integrados de fábrica en el microchip, reduciendo costo y puntos de falla en campo.
+  pane-card([Tecnología Apropiada], [
+    Conectividad local integrada en un solo módulo accesible, reduciendo costos de mantenimiento y puntos de falla.
   ], accent: palette.dark),
   pane-card([Acceso Directo en Patio], [
-    Cualquier smartphone consulta las lecturas del Colector Local en sitio sin depender de cobertura celular.
+    Cualquier teléfono cercano consulta el estado del lote en sitio, incluso en zonas sin cobertura celular.
   ], accent: palette.accent),
 )
 
-#propagation-box([Propuesta Store & Forward], [
-  Los datos se resguardan localmente en memoria no volátil y el Gateway sincroniza con la nube de forma asíncrona al detectar señal.
+#propagation-box([Enfoque Store & Forward], [
+  La información permanece segura en el beneficio y viaja a la nube de forma transparente apenas el Gateway detecta conectividad.
 ], accent: palette.primary, compact: true)
 
 #speaker-note[
-  Nuestra propuesta de conectividad estandariza la comunicación local mediante Bluetooth Low Energy y Wi-Fi en 2.4 gigahertz integrados en el microchip ESP32. Esto reduce costos de hardware, evita instalar torres repetidoras en montaña y permite que cualquier caficultor consulte su lote directamente desde su teléfono, mientras el Gateway sincroniza en segundo plano cuando hay conexión.
+  Nuestra propuesta de conectividad prioriza la autonomía rural: los nodos conversan localmente dentro de la finca sin necesitar torres ni cobertura celular. Cualquier productor puede consultar su lote en el patio desde su teléfono, mientras el sistema sincroniza hacia la nube únicamente cuando existe enlace disponible.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 9: SECCIÓN 3 — TRES EXPERIENCIAS
+// SLIDE 6: VISOR LOCAL DEL PRODUCTOR
 // ═══════════════════════════════════════════
-= Tres Experiencias para Tres Realidades
-
-#speaker-note[
-  La plataforma adapta su interfaz a cada usuario de la cadena: el productor en el patio, el equipo de acopio en la cooperativa y el comprador internacional.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 10: VISOR LOCAL DEL PRODUCTOR
-// ═══════════════════════════════════════════
-== Visor Local del Productor: monitoreo en patio sin internet
+== Visor Local del Productor: tranquilidad en el patio sin internet
 
 #cols(columns: (1fr, 1.55fr), gutter: 20pt)[
   #align(center)[
     #image("assets/app-visor-mobile.png", height: 11.8cm, fit: "contain")
   ]
 ][
-  #pane-card([Operación Offline en Finca (`/visor`)], [
-    - *Conexión directa BLE / Wi-Fi:* Lectura instantánea del Colector Local sin cobertura celular.
-    - *Control de fermentación:* Semáforo de acidez en ventana óptima *pH 4.2–4.5*.
-    - *Alerta térmica preventiva:* Aviso inmediato antes de superar los *40 °C* en secado.
-    - *Transparencia de estado:* Muestra sincronización *Store & Forward* real sin prometer nube falsa.
+  #pane-card([Acompañamiento en Finca (`/visor`)], [
+    - *Lectura cercana sin señal:* Consulta directa junto al tanque o patio de secado, sin depender de cobertura.
+    - *Guía clara en fermentación:* Semáforo intuitivo que respalda la decisión del punto óptimo de lavado.
+    - *Cuidado preventivo del secado:* Aviso temprano antes de que el exceso de calor afecte el perfil de taza.
+    - *Cero estrés tecnológico:* Muestra el respaldo local real sin exigir internet ni subidas manuales.
   ], accent: palette.primary)
 
-  #growth-stat([Rol del Celular], [Solo Lectura], trend: [Cero responsabilidad de subida a la nube], accent: palette.accent, compact: true)
+  #fern-card([Enfoque Humano], [
+    La tecnología acompaña el criterio y la experiencia del productor sin complicar su jornada diaria.
+  ], accent: palette.accent)
 ]
 
 #speaker-note[
-  El Visor Local del Productor está pensado para usarse en el patio o beneficio húmedo sin internet. Conectado por Bluetooth al Colector Local, el caficultor monitorea en tiempo real el pH de fermentación y la temperatura del secador, recibiendo alertas preventivas antes de dañar el lote, sin asumir ninguna responsabilidad de sincronización hacia la nube.
+  El Visor Local del Productor está diseñado para brindar tranquilidad en el patio o beneficio húmedo. Sin necesidad de internet, el caficultor observa señales claras sobre la fermentación y el secado para tomar decisiones oportunas a tiempo, protegiendo su cosecha sin cargar con tareas técnicas.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 11: PORTAL DE COOPERATIVA
+// SLIDE 7: PORTAL DE COOPERATIVA
 // ═══════════════════════════════════════════
-== Portal de Cooperativa: acopio, EUDR y catación Q-Grader
+== Portal de Cooperativa: transparencia, origen y catación neutral
 
 #cols(columns: (1.55fr, 1fr), gutter: 18pt)[
   #align(center)[
     #image("assets/app-cooperativa-desktop.png", width: 100%, fit: "contain")
   ]
 ][
-  #pane-card([Estación de Acopio (`/cooperativa`)], [
-    - *Recepción de micro-lotes:* Auditoría de curvas pH, temperatura y peso desde bodega.
-    - *Validación EUDR:* Polígono georreferenciado libre de deforestación post-2020.
-    - *Neutralidad Q-Grader:* Aloja puntajes de laboratorios externos certificados (no autoevalúa).
-    - *Etiquetado QR:* Generación lista para sacos GrainPro de 69 kg.
+  #pane-card([Gestión Justa en Acopio (`/cooperativa`)], [
+    - *Reconocimiento por micro-lote:* Cada familia conserva la identidad y el mérito de su propio café.
+    - *Certeza de origen:* Parcelas georreferenciadas con manejo sostenible para mercados exigentes.
+    - *Ética y neutralidad:* Aloja dictámenes de catadores externos Q-Grader, sin autoevaluar la calidad.
+    - *Identidad lista para exportar:* Etiquetas QR que vinculan cada saco con su historia real.
   ], accent: palette.dark)
 ]
 
 #speaker-note[
-  En la estación de acopio, el personal de la cooperativa utiliza el Portal de Cooperativa en escritorio para consolidar micro-lotes, validar los polígonos satelitales EUDR y registrar los dictámenes emitidos por catadores Q-Grader externos e independientes. Desde aquí se imprimen las etiquetas QR para los sacos de exportación.
+  En el centro de acopio, el Portal de Cooperativa fortalece la confianza organizacional: permite que cada familia productora conserve el mérito de su micro-lote, valida el origen georreferenciado de la finca y registra dictámenes independientes de catadores Q-Grader antes de emitir las etiquetas QR de exportación.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 12: PASAPORTE DIGITAL DE LOTE
+// SLIDE 8: PASAPORTE DIGITAL DE LOTE
 // ═══════════════════════════════════════════
-== Pasaporte Digital de Lote: evidencia directa vía QR
+== Pasaporte Digital de Lote: la historia del café en un QR
 
 #cols(columns: (1fr, 1.55fr), gutter: 20pt)[
   #align(center)[
@@ -250,111 +239,40 @@
   ]
 ][
   #pane-card([Lote Demo `#DIP-2026-042`], [
-    - *Origen:* Finca El Paraíso, Dipilto (1,450 msnm).
-    - *Perfil:* Geisha Honey · *88.5 pts SCA* (Q-Lab externo).
-    - *Telemetría:* pH 4.3 · Secado 36.8 °C · Humedad 11.2%.
-    - *Acceso universal:* Web móvil sin instalar aplicaciones.
+    - *Origen con rostro:* Finca El Paraíso, Dipilto — café de altura cultivado con manejo sostenible.
+    - *Identidad sensorial:* Variedad Geisha Honey con perfil floral respaldado por laboratorio Q-Lab externo.
+    - *Proceso transparente:* Recorrido verificable de fermentación cuidadosa, secado lento y reposo en bodega.
+    - *Acceso universal:* El comprador explora la historia desde su navegador, sin instalar aplicaciones.
   ], accent: palette.primary)
 
-  #seed-tag([EUDR Post-2020 Verificado], accent: palette.primary)
+  #seed-tag([Origen Georreferenciado · Lote Verificado], accent: palette.primary)
 ]
 
 #speaker-note[
-  Finalmente, el comprador o tostador internacional escanea el código QR del saco o bolsa y abre el Pasaporte Digital de Lote en su navegador, sin instalar ninguna aplicación. En pantalla verifica el origen en Dipilto, la variedad Geisha, el cumplimiento EUDR, las curvas de beneficiado y el puntaje SCA de 88.5 certificado por laboratorio externo.
+  Finalmente, el comprador o tostador escanea el código QR del saco y descubre el Pasaporte Digital de Lote. Más allá de cifras aisladas, encuentra una historia viva y verificable: el territorio en Dipilto, la variedad Geisha Honey, el cuidado en el beneficiado, el respaldo de origen y la validación independiente del catador.
 ]
 
 // ═══════════════════════════════════════════
-// SLIDE 13: SECCIÓN 4 — VIABILIDAD Y EQUIPO
+// SLIDE 9: CIERRE + QR MOCK PAGE
 // ═══════════════════════════════════════════
-= Viabilidad, Plan y Equipo
-
-#speaker-note[
-  Cerramos nuestra presentación con la viabilidad financiera del prototipo mínimo viable, su modelo de sostenibilidad y el equipo multidisciplinario detrás de SITRACAFE.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 14: PRESUPUESTO, CANVAS Y RUTA
-// ═══════════════════════════════════════════
-== Presupuesto MVP accesible (C\$ 26,430) y ruta de 6 meses
-
-#cols(columns: (1fr, 1fr, 1fr, 1fr), gutter: 12pt,
-  growth-stat([Presupuesto MVP], [C\$ 26,430], trend: [Prototipo completo], accent: palette.primary),
-  growth-stat([Hardware IP67], [C\$ 14,230], trend: [54% · 4 ESP32 + sondas], accent: palette.dark),
-  growth-stat([Cloud y Software], [C\$ 12,200], trend: [46% · Azure 12m + API], accent: palette.accent),
-  growth-stat([Escalamiento], [1,500+], trend: [Meta desde 150 pilotos], accent: palette.primary),
-)
-
-#cols(columns: (1fr, 1fr), gutter: 16pt,
-  pane-card([Sostenibilidad CANVAS (3 Ingresos)], [
-    - *Kits IoT de bajo costo* para fincas y beneficios húmedos.
-    - *Suscripción accesible* a cooperativas por pasaportes QR ilimitados.
-    - *Servicio técnico local* de calibración de sondas ciclo a ciclo.
-  ], accent: palette.accent),
-  pane-card([Plan de Implementación (6 Meses)], [
-    - *Meses 1–2:* Ensamble IP67 y firmware C en ESP32.
-    - *Meses 3–4:* Backend Azure, motor QR y portal web.
-    - *Meses 5–6:* Piloto en campo con productores y Q-Graders.
-  ], accent: palette.primary),
-)
-
-#speaker-note[
-  El presupuesto total del prototipo mínimo viable es de 26,430 córdobas, dividido en 14,230 para hardware industrial y 12,200 para infraestructura cloud en Azure y desarrollo de software. El modelo CANVAS se sostiene mediante la venta de kits IoT, suscripciones accesibles para cooperativas y mantenimiento técnico local, con un plan de ejecución de seis meses hacia tres cooperativas piloto.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 15: EQUIPO MULTIDISCIPLINARIO
-// ═══════════════════════════════════════════
-== Equipo Lubanic · Centro Tecnológico Taller Luban (INATEC)
-
-#cols(columns: (1fr, 1fr), gutter: 14pt,
-  pane-card([Herman José Rodríguez González], [
-    - Técnico Superior en Mecatrónica
-    - *Rol:* Líder de Proyecto
-  ], accent: palette.primary),
-  pane-card([Pablo Alejandro Mayorga López], [
-    - Técnico Superior en Automatización Eléctrica
-    - *Rol:* Investigador
-  ], accent: palette.dark),
-)
-
-#cols(columns: (1fr, 1fr), gutter: 14pt,
-  pane-card([José Daniel Miranda Pérez], [
-    - Aplicación de desarrollo con Microcontroladores
-    - *Rol:* Multimedia y Firmware
-  ], accent: palette.accent),
-  pane-card([Mauro Santiago Espinoza Rodríguez], [
-    - Técnico Superior en Manufactura Industrial
-    - *Rol:* Investigador
-  ], accent: palette.primary),
-)
-
-#propagation-box([Desafío & Tutoría], [
-  *Desafío:* Trazabilidad y comercialización del café especial (Innovación de Procesos u Organizacional) · *Tutoría:* Verónica Josefa Meza Barahona.
-], accent: palette.dark, compact: true)
-
-#speaker-note[
-  Nuestro equipo multidisciplinario Lubanic del Centro Tecnológico Taller Luban reúne especialidades en mecatrónica, automatización eléctrica, microcontroladores y manufactura industrial.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 16: VISTA PREVIA EN LÍNEA (QR)
-// ═══════════════════════════════════════════
-== Vista Previa Interactiva en Línea
+== ¡Muchas Gracias! · Explora la Vista Previa en Línea
 
 #cols(columns: (1fr, 1.45fr), gutter: 18pt)[
   #conservatory-highlight([Escanear Demo Web], [
     #align(center)[
-      #qrcode("https://sitracafe.netlify.app/", width: 5.0cm)
+      #box(fill: white, radius: 6pt, inset: 10pt)[
+        #qrcode("https://sitracafe.netlify.app/", width: 4.8cm)
+      ]
     ]
     #align(center)[
-      #link("https://sitracafe.netlify.app/")[`https://sitracafe.netlify.app/`]
+      #link("https://sitracafe.netlify.app/")[#text(fill: palette.crema, `https://sitracafe.netlify.app/`)]
     ]
-  ], accent: palette.primary)
+  ], accent: palette.accent)
 ][
   #pane-card([Explora la interfaz desde tu dispositivo], [
-    - *Visor Local (`/visor`):* Telemetría de pH y alertas térmicas.
-    - *Cooperativa (`/cooperativa`):* Acopio, EUDR y catación Q.
-    - *Pasaporte (`/pasaporte`):* Trazabilidad del lote `#DIP-2026-042`.
+    - *Visor Local (`/visor`):* Acompañamiento en patio sin internet.
+    - *Cooperativa (`/cooperativa`):* Acopio, origen y catación Q.
+    - *Pasaporte (`/pasaporte`):* Historia del lote `#DIP-2026-042`.
   ], accent: palette.dark)
 
   #terracotta-box([Aviso de Demostración], [
@@ -363,14 +281,5 @@
 ]
 
 #speaker-note[
-  Les invitamos a escanear este código QR para explorar la vista previa interactiva de SITRACAFE en sitracafe.netlify.app. Aclaramos que se trata únicamente de una demostración de la interfaz con datos simulados, ya que el sistema aún no está implantado en producción con sensores en campo.
-]
-
-// ═══════════════════════════════════════════
-// SLIDE 17: CIERRE
-// ═══════════════════════════════════════════
-#ending-slide[¡Muchas Gracias!]
-
-#speaker-note[
-  Muchas gracias por su atención. Quedamos a su disposición para preguntas y demostración en vivo de SITRACAFE.
+  Muchas gracias por su atención. Les invitamos a escanear este código QR para explorar la vista previa interactiva de SITRACAFE en sitracafe.netlify.app. Aclaramos que se trata de una demostración de interfaz con datos simulados mientras avanzamos hacia la validación con sensores en campo. Quedamos a su disposición para preguntas.
 ]
